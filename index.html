@@ -121,6 +121,61 @@ nav button.active{color:var(--gold);font-weight:700}
 nav button.active .ic{transform:translateY(-2px) scale(1.12)}
 nav button.active::before{content:"";position:absolute;top:-2px;right:26%;left:26%;height:3px;border-radius:3px;background:var(--gold)}
 
+/* ===== التحفيز ===== */
+.verse{font-family:"Amiri",serif;font-size:25px;line-height:1.9;color:var(--gold);text-align:center}
+.verse-ref{text-align:center;color:var(--gold-deep);font-size:13px;margin:2px 0 10px}
+.dose-line{text-align:center;font-size:15.5px;line-height:2}
+.mood-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mood{border:1.5px solid var(--gold);background:var(--surface);border-radius:15px;padding:16px 8px;
+  font-size:16px;font-weight:700;color:var(--navy);box-shadow:var(--shadow-sm);transition:.15s}
+.mood:active{transform:scale(.97)}
+.mood.on{background:linear-gradient(150deg,var(--navy-soft),var(--navy-deep));color:var(--gold)}
+.protocol{display:none;margin-top:14px;background:linear-gradient(150deg,#FBF6E9,var(--cream));
+  border:1.5px solid var(--gold-deep);border-radius:16px;padding:16px;line-height:2;font-size:14.5px}
+.protocol.open{display:block;animation:fade .35s ease}
+.protocol h4{font-family:"Amiri",serif;font-size:19px;color:var(--navy)}
+.protocol .small{font-weight:700;color:var(--gold-dark)}
+textarea{width:100%;border:1.5px solid var(--gold);border-radius:14px;padding:13px 15px;font-family:inherit;
+  font-size:15px;line-height:1.9;outline:none;background:var(--surface);color:var(--navy);resize:vertical;min-height:96px}
+.self-saved{display:none;margin-top:12px;background:var(--cream);border:1px dashed var(--gold-deep);
+  border-radius:14px;padding:14px 16px;line-height:2;font-size:14.5px}
+.self-saved.open{display:block}
+.win{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);
+  border-radius:13px;padding:12px 14px;margin-bottom:8px;font-size:14px;box-shadow:var(--shadow-sm)}
+.win .when{color:var(--gold-dark);font-size:12px;white-space:nowrap;padding-top:3px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center}
+.stat{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--gold-deep);
+  border-radius:16px;padding:14px 6px;box-shadow:var(--shadow-sm)}
+.stat .n{font-family:"Amiri",serif;font-size:30px;color:var(--navy);line-height:1.2}
+.stat .l{font-size:12.5px;color:var(--muted)}
+/* ===== المواد والمستويات ===== */
+.subject-head{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:right;
+  background:linear-gradient(150deg,var(--navy),var(--navy-deep));color:var(--ivory);
+  border:1px solid rgba(230,212,178,.55);border-radius:16px;padding:15px 16px;margin-bottom:10px;
+  box-shadow:var(--shadow-sm);font-size:16px;font-weight:700}
+.subject-head .prog{color:var(--gold);font-size:13px;font-weight:500}
+.levels-map{display:none;padding:2px 2px 12px}
+.levels-map.open{display:block;animation:fade .35s ease}
+.level{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:15px 16px;margin:0 18px 10px 0;box-shadow:var(--shadow-sm)}
+.level::before{content:"";position:absolute;right:-19px;top:-11px;bottom:50%;width:3px;
+  background:linear-gradient(180deg,var(--gold),var(--gold-deep));border-radius:3px}
+.level:first-child::before{display:none}
+.level .node{position:absolute;right:-30px;top:14px;width:25px;height:25px;border-radius:50%;
+  display:grid;place-items:center;font-size:13px;background:var(--surface);
+  border:2px solid var(--gold-deep);color:var(--gold-dark);z-index:1}
+.level.done{border-color:var(--gold-deep);background:linear-gradient(150deg,#FBF6E9,var(--cream))}
+.level.done .node{background:linear-gradient(135deg,var(--gold-dark),var(--gold-deep));color:#fff}
+.level.current{border:2px solid var(--gold-deep);box-shadow:var(--shadow)}
+.level.current .node{background:linear-gradient(150deg,var(--navy-soft),var(--navy-deep));color:var(--gold)}
+.level.locked{opacity:.62}
+.level h4{font-size:15.5px;margin-bottom:5px}
+.level p{font-size:13.5px;color:var(--muted);line-height:1.9}
+.level ul{margin:6px 18px 6px 0;font-size:13.5px;line-height:2;color:var(--navy)}
+.gate{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.gate label{display:flex;gap:9px;align-items:center;font-size:14px;background:var(--cream);
+  border:1px solid var(--gold);border-radius:11px;padding:10px 12px;cursor:pointer}
+.gate input{width:19px;height:19px;accent-color:var(--gold-dark)}
 .faq details{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:15px 17px;margin-bottom:9px;box-shadow:var(--shadow-sm)}
 .faq summary{font-weight:700;cursor:pointer;font-size:15px}
 .faq p{margin-top:8px;font-size:14px;color:var(--muted);line-height:1.9}
@@ -166,6 +221,15 @@ nav button.active::before{content:"";position:absolute;top:-2px;right:26%;left:2
     <div class="card feat"><div class="ic">🧠</div><div><h3>ذاكرة ذكية ودفتر أخطاء</h3><p>مراجعة متباعدة وتسجيل كل خطأ باش ما يتعاودش.</p></div></div>
     <div class="card feat"><div class="ic">🧪</div><div><h3>مختبرات تعلّم تفاعلية</h3><p>محاكاة في الفيزياء والرياضيات والكيمياء والعلوم.</p></div></div>
     <div class="card feat"><div class="ic">🏆</div><div><h3>تحديات وسلسلة التزام</h3><p>تحدي أسبوعي وطالب الأسبوع، وكل واحد يقارن روحو بروحو.</p></div></div>
+    <div class="card feat"><div class="ic">🔥</div><div><h3>قسم التحفيز</h3><p>جرعة صباح كل نهار، وزر «أنا تعبان» يرجعك كي تطيح. كي تطيح، هنا ترجع توقف.</p></div></div>
+  </section>
+
+  <!-- المواد والمستويات -->
+  <section id="levels">
+    <h2>المواد والمستويات<span class="rule"></span></h2>
+    <p class="lead">كل مادة بالبرنامج الرسمي تاعها مقسم مستويات، وكل مستوى بالدروس والتمارين والخطة تاعو. اجتز المستوى الأول باش يتفتح الثاني، وهكذا حتى تكمل المادة.</p>
+    <div id="levelsTree"></div>
+    <button class="btn" onclick="show('library')">📚 المكتبة الدراسية والملفات</button>
   </section>
 
   <!-- المكتبة -->
@@ -173,6 +237,7 @@ nav button.active::before{content:"";position:absolute;top:-2px;right:26%;left:2
     <h2>المكتبة الدراسية<span class="rule"></span></h2>
     <p class="lead">شعبة ← مادة ← ملفات. الموارد المجانية مفتوحة، والمكتبة الكاملة للمشتركين.</p>
     <div class="search"><span>🔍</span><input id="q" type="search" placeholder="ابحث عن مادة أو ملف…" oninput="renderLibrary()"></div>
+    <button class="btn" style="margin:0 0 14px" onclick="show('favorites')">⭐ المفضلة</button>
     <div id="tree"></div>
   </section>
 
@@ -190,6 +255,51 @@ nav button.active::before{content:"";position:absolute;top:-2px;right:26%;left:2
     <div class="progress"><i id="taskBar"></i></div>
     <div id="taskList"></div>
     <button class="btn gold-btn" onclick="sendReport()">📝 ابعث تقرير اليوم في البوت</button>
+  </section>
+
+  <!-- التحفيز -->
+  <section id="motivation">
+    <h2>التحفيز<span class="rule"></span></h2>
+    <p class="lead">كي تطيح، هنا ترجع توقف. ماشي اقتباسات، نظام يوقف معاك في لحظة الضعف.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="n" id="stStreak">0</div><div class="l">🔥 سلسلتك (نهار)</div></div>
+      <div class="stat"><div class="n" id="stTotal">0</div><div class="l">🏆 أيام في رصيدك</div></div>
+      <div class="stat"><div class="n" id="stShields">0</div><div class="l">🛡️ دروع السلسلة</div></div>
+    </div>
+    <p class="lead" style="margin-top:10px">الدرع يتربح كل 7 أيام انضباط ويحميك نهار غياب واحد بلا ما تطيح السلسلة. وإذا طاحت، رصيدك يبقى: ابدا الجولة الجاية اليوم.</p>
+
+    <div class="card navy">
+      <h3 style="text-align:center">🌅 جرعة الصباح</h3>
+      <p class="verse" id="doseVerse"></p>
+      <p class="verse-ref" id="doseRef"></p>
+      <p class="dose-line" id="doseLine"></p>
+      <button class="btn gold-btn" id="startBtn" onclick="morningStart()">🌅 بديت اليوم</button>
+    </div>
+
+    <div class="card gold">
+      <h3>🆘 أنا تعبان</h3>
+      <p>ما كاش عيب في التعب، العيب توقف وحدك بلا ما تقول. اختر حالتك وخد بروتوكول 3 دقائق ومهمة صغيرة ترجع بيها.</p>
+      <div class="mood-grid">
+        <button class="mood" onclick="tired(this,'تعبان')">😩 تعبان</button>
+        <button class="mood" onclick="tired(this,'محبط')">😞 محبط</button>
+        <button class="mood" onclick="tired(this,'خايف')">😨 خايف</button>
+        <button class="mood" onclick="tired(this,'ضايع')">🧭 ضايع</button>
+      </div>
+      <div class="protocol" id="protocol"></div>
+    </div>
+
+    <div class="card">
+      <h3>💌 رسالة من نفسي</h3>
+      <p>اكتب لنفسك في نهار الضعف: علاش راني نقرا؟ واش نحب نولي؟ ترجع لك كي تتعب وليلة الباك.</p>
+      <textarea id="selfText" maxlength="1000" placeholder="يا نفسي، راني نقرا على خاطر…"></textarea>
+      <button class="btn" onclick="saveSelf()">احفظ رسالتي</button>
+      <div class="self-saved" id="selfSaved"></div>
+    </div>
+
+    <h2>🏆 دفتر الانتصارات<span class="rule"></span></h2>
+    <p class="lead">شوف واش درت من نهار بديت. كي تحس روحك ما تقدمتش، الأرقام تكذبك.</p>
+    <div id="winsList"></div>
   </section>
 
   <!-- الباقات -->
@@ -244,9 +354,10 @@ nav button.active::before{content:"";position:absolute;top:-2px;right:26%;left:2
 
 <nav>
   <button class="active" data-t="home" onclick="show('home')"><span class="ic">🏠</span>الرئيسية</button>
+  <button data-t="levels" onclick="show('levels')"><span class="ic">🗺️</span>المواد</button>
   <button data-t="library" onclick="show('library')"><span class="ic">📚</span>المكتبة</button>
-  <button data-t="favorites" onclick="show('favorites')"><span class="ic">⭐</span>المفضلة</button>
   <button data-t="tasks" onclick="show('tasks')"><span class="ic">✅</span>مهامي</button>
+  <button data-t="motivation" onclick="show('motivation')"><span class="ic">🔥</span>التحفيز</button>
   <button data-t="rafiq" onclick="show('rafiq')"><span class="ic">🤖</span>رفيق</button>
   <button data-t="plans" onclick="show('plans')"><span class="ic">💳</span>الباقات</button>
 </nav>
@@ -347,6 +458,187 @@ function renderTasks(){
     : 'كملت '+done.size+' من '+TASKS.length+' مهام. واصل، راك قريب.';
 }
 renderTasks();
+
+/* ===== التحفيز ===== */
+/* نفس قائمة الجرعات في content.py — بدّل في البلاصتين مع بعض */
+const DOSES=[
+ ['﴿إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾','الشرح ٦','العسر اللي راك فيه اليوم ماشي النهاية، هو الطريق. ابدا بمهمة وحدة برك.'],
+ ['﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾','طه ١١٤','كل درس تفهمو اليوم يقرّبك من المعدل اللي حلمت بيه. ما تستناش الرغبة، ابدا.'],
+ ['﴿وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ﴾','النجم ٣٩','ما كاش حظ في الباك، كاين سعي. سعي اليوم هو علامة الغدوة.'],
+ ['﴿إِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ مَنْ أَحْسَنَ عَمَلًا﴾','الكهف ٣٠','حتى التمرين اللي غلطت فيه اليوم أجرو محفوظ إذا صلحتو. كمّل.'],
+ ['﴿إِنَّ اللَّهَ مَعَ الصَّابِرِينَ﴾','البقرة ١٥٣','الصبر ماشي تستنى، الصبر تقرا وانت تعبان. راك ماشي وحدك.'],
+ ['﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا﴾','الشرح ٥','نهار صعيب ما يعنيش عام صعيب. خطوة صغيرة اليوم خير من نية كبيرة غدوة.'],
+ ['﴿وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ﴾','التوبة ١٠٥','خدمتك اليوم تشاف، حتى لو حتى واحد ما شافك. ابدا دقيقة وحدة.']
+];
+const PROTOCOLS={
+ 'تعبان':['جسمك يحتاج راحة ماشي استسلام','اشرب كاس ما، اغسل وجهك، وتمشى 3 دقائق بلا تلفون. من بعد ارجع.','مهمة الرجوع: 10 دقائق برك تراجع فيها ملخص درس واحد.'],
+ 'محبط':['الإحباط يكذب عليك بالأرقام','افتح دفتر الانتصارات لتحت وشوف واش درت من نهار بديت. التقدم صغير بصح حقيقي.','مهمة الرجوع: صلّح خطأ واحد قديم من دفتر الأخطاء.'],
+ 'خايف':['الخوف يروح بالتحضير ماشي بالتفكير','اكتب في ورقة: واش هو أسوأ حاجة تخوفك؟ ومن بعد اكتب أول خطوة صغيرة ضدها.','مهمة الرجوع: حل سؤال واحد من موضوع بكالوريا سابق، بلا وقت.'],
+ 'ضايع':['كي تضيع، ارجع للخطة ماشي للمزاج','ما تقررش واش تقرا وانت ضايع. افتح مهام اليوم وابدأ بالأولى برك.','مهمة الرجوع: أول مهمة في قائمة اليوم، 15 دقيقة برك.']
+};
+function dayKey(d){ return d.toISOString().slice(0,10); }
+function loadJSON(k,f){ try{ return JSON.parse(localStorage.getItem(k)) ?? f; }catch(e){ return f; } }
+let motDays=new Set(loadJSON('lt_mot_days',[]));       // أيام «بديت»
+let shieldDays=new Set(loadJSON('lt_shield_days',[])); // أيام حماها الدرع
+let motWins=loadJSON('lt_wins',[]);                    // دفتر الانتصارات
+function saveMot(){
+  localStorage.setItem('lt_mot_days',JSON.stringify([...motDays]));
+  localStorage.setItem('lt_shield_days',JSON.stringify([...shieldDays]));
+  localStorage.setItem('lt_wins',JSON.stringify(motWins.slice(0,60)));
+}
+function streakInfo(){
+  const covered=new Set([...motDays,...shieldDays]);
+  let cursor=new Date(); if(!covered.has(dayKey(cursor))) cursor.setDate(cursor.getDate()-1);
+  let streak=0;
+  while(covered.has(dayKey(cursor))){ streak++; cursor.setDate(cursor.getDate()-1); }
+  const shields=Math.max(0, Math.floor(motDays.size/7)-shieldDays.size);
+  return {streak:streak,total:motDays.size,shields:shields};
+}
+function addWin(text){
+  motWins.unshift({d:dayKey(new Date()),t:text}); saveMot(); renderWins();
+}
+function renderMot(){
+  const now=new Date();
+  const start=new Date(now.getFullYear(),0,0);
+  const doy=Math.floor((now-start)/864e5);
+  const dose=DOSES[doy%DOSES.length];
+  document.getElementById('doseVerse').textContent=dose[0];
+  document.getElementById('doseRef').textContent='— '+dose[1];
+  document.getElementById('doseLine').textContent=dose[2];
+  const info=streakInfo();
+  document.getElementById('stStreak').textContent=info.streak;
+  document.getElementById('stTotal').textContent=info.total;
+  document.getElementById('stShields').textContent=info.shields;
+  const started=motDays.has(dayKey(now));
+  const btn=document.getElementById('startBtn');
+  btn.textContent=started?'✅ بديت اليوم — السلسلة تكبر':'🌅 بديت اليوم';
+  btn.disabled=started; btn.style.opacity=started?.75:1;
+  const self=localStorage.getItem('lt_self')||'';
+  if(self){ document.getElementById('selfText').value=self; showSelf(self); }
+  renderWins();
+}
+function renderWins(){
+  const box=document.getElementById('winsList'); box.innerHTML='';
+  if(!motWins.length){
+    box.innerHTML='<div class="empty"><span class="big">🏆</span>الدفتر فارغ بعد.<br>اضغط «بديت اليوم» واكتب أول انتصار.</div>';
+    return;
+  }
+  motWins.slice(0,20).forEach(w=>{
+    const row=document.createElement('div'); row.className='win';
+    row.innerHTML='<span class="when">'+w.d+'</span><span></span>';
+    row.lastChild.textContent=w.t; box.appendChild(row);
+  });
+}
+function morningStart(){
+  haptic();
+  const today=new Date(), y=new Date(); y.setDate(y.getDate()-1);
+  const before=new Date(); before.setDate(before.getDate()-2);
+  let shield=false;
+  if(!motDays.has(dayKey(y)) && motDays.has(dayKey(before)) && streakInfo().shields>0){
+    shieldDays.add(dayKey(y)); shield=true;
+  }
+  motDays.add(dayKey(today)); saveMot();
+  addWin('🌅 بديت النهار بجرعة الصباح');
+  if(shield) addWin('🛡️ درع السلسلة حماك نهار الغياب');
+  renderMot();
+  sendToBot({action:'morning_start'},'تسجلت بداية نهارك هنا. في البوت اضغط «بديت» باش تتسجل عند الأستاذ ثاني.');
+}
+function tired(el,mood){
+  haptic();
+  document.querySelectorAll('.mood').forEach(m=>m.classList.toggle('on',m===el));
+  const p=PROTOCOLS[mood];
+  const self=localStorage.getItem('lt_self')||'';
+  const box=document.getElementById('protocol');
+  box.innerHTML='<h4>🛡️ '+p[0]+'</h4><p>'+p[1]+'</p><p class="small">'+p[2]+'</p>'
+    +(self?'<p style="margin-top:8px">💌 <b>رسالتك لنفسك:</b></p><p><i></i></p>':'')
+    +'<p style="margin-top:6px"><i>ما طلبناش منك نهار كامل. طلبنا ترجع برك.</i></p>';
+  if(self) box.querySelector('p i').textContent=self;
+  box.classList.add('open');
+  addWin('🛡️ تعبت وما وقفتش — رجعت بمهمة صغيرة');
+  sendToBot({action:'tired',mood:mood},'وصلت حالتك هنا. في البوت اضغط «أنا تعبان» باش توصل للأستاذ إذا تكررت.');
+}
+function showSelf(text){
+  const box=document.getElementById('selfSaved');
+  box.innerHTML='💌 <b>رسالتك لنفسك:</b><br><i></i>';
+  box.querySelector('i').textContent=text;
+  box.classList.add('open');
+}
+function saveSelf(){
+  haptic();
+  const text=document.getElementById('selfText').value.trim();
+  if(!text){ if(tg) tg.showAlert('اكتب رسالتك أولًا.'); return; }
+  localStorage.setItem('lt_self',text);
+  showSelf(text);
+  addWin('💌 كتبت رسالة لنفسي');
+  sendToBot({action:'self_message',text:text},'تحفظت رسالتك هنا. ابعثها في البوت ثاني باش ترجع لك في لحظات الضعف.');
+}
+renderMot();
+if(location.hash==='#motivation') show('motivation');
+
+/* ===== المواد والمستويات ===== */
+/* LEVELS_DATA_START — تتولد من content.py، ما تعدلهاش بيدك */
+const PROGRAMS={"فيزياء": {"icon": "⚛️", "streams": ["علوم تجريبية", "رياضيات", "تقني رياضي"], "levels": [{"title": "الوحدة 1: المتابعة الزمنية للتحول الكيميائي", "lessons": ["التقدم وجدول التقدم", "السرعة الحجمية وزمن نصف التفاعل", "المتابعة بالضغط والناقلية والامتصاصية"], "exercises": "سلسلة تمارين الوحدة + موضوع بكالوريا واحد", "plan": "أسبوعان: درس كل يومين، وتمرين محلول بعد كل درس", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "الوحدة 2: الميكانيك", "lessons": ["قوانين نيوتن والسقوط الشاقولي", "القذيفة والمستوي المائل", "الأقمار الاصطناعية والكواكب"], "exercises": "سلسلة ميكانيك + تمارين أقمار من مواضيع سابقة", "plan": "3 أسابيع: أسبوع قوانين، أسبوع قذيفة، أسبوع أقمار", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "الوحدة 3: الظواهر الكهربائية", "lessons": ["ثنائي القطب RC", "ثنائي القطب RL", "الاهتزازات الكهربائية RLC"], "exercises": "تمارين منحنيات الشحن والتفريغ + موضوع شامل", "plan": "أسبوعان ونصف: RC ثم RL ثم RLC مع رسم المنحنيات", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "الوحدة 4: التوازن الكيميائي والأحماض والأسس", "lessons": ["حالة التوازن وكسر التفاعل", "الأحماض والأسس وpH", "المعايرة"], "exercises": "سلسلة توازن + تمارين معايرة", "plan": "أسبوعان: توازن أولًا، من بعد أحماض ومعايرة", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "الوحدة 5: التحولات النووية", "lessons": ["النشاط الإشعاعي", "التناقص الإشعاعي ونصف العمر", "الانشطار والاندماج والطاقة"], "exercises": "تمارين حسابات نووية من مواضيع سابقة", "plan": "أسبوع ونصف: مفاهيم ثم حسابات مركزة", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "الوحدة 6 + المراجعة الشاملة", "lessons": ["مراقبة تطور جملة كيميائية (الأسترة)", "مواضيع بكالوريا كاملة بالوقت", "تصحيح دفتر الأخطاء"], "exercises": "موضوع كامل كل أسبوع في ظروف الامتحان", "plan": "حتى الباك: موضوع أسبوعي + سد الثغرات من دفتر الأخطاء", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}]}, "رياضيات": {"icon": "📐", "streams": ["علوم تجريبية", "رياضيات", "تقني رياضي"], "levels": [{"title": "الدوال العددية", "lessons": ["النهايات والاستمرارية", "الاشتقاقية ودراسة الدوال", "الدوال الأسية واللوغاريتمية"], "exercises": "سلسلة دراسة دوال + تمارين مناقشة بيانية", "plan": "3 أسابيع: أساسيات، أسية، لوغاريتمية", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "المتتاليات العددية", "lessons": ["المتتاليات الحسابية والهندسية", "التراجع والبرهان بالتراجع", "نهاية متتالية والتقارب"], "exercises": "سلسلة متتاليات مختلطة", "plan": "أسبوعان: أنواع ثم تراجع وتقارب", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "الأعداد المركبة", "lessons": ["الشكل الجبري والمثلثي والأسي", "التحويلات النقطية", "المعادلات في المركبة"], "exercises": "تمارين مركبة من مواضيع سابقة", "plan": "أسبوعان ونصف", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "الاحتمالات", "lessons": ["العد والتوفيقات", "الاحتمالات الشرطية والاستقلالية", "المتغير العشوائي والتوزيعات"], "exercises": "سلسلة احتمالات شاملة", "plan": "أسبوعان", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "الهندسة في الفضاء + مواضيع شاملة", "lessons": ["المستقيمات والمستويات في الفضاء", "الجداء السلمي والمسافات", "مواضيع بكالوريا كاملة بالوقت"], "exercises": "موضوع كامل كل أسبوع", "plan": "حتى الباك: هندسة ثم مواضيع وتصحيح أخطاء", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}]}, "علوم الطبيعة والحياة": {"icon": "🧬", "streams": ["علوم تجريبية", "رياضيات"], "levels": [{"title": "تركيب البروتين", "lessons": ["مقر تركيب البروتين والARN", "الاستنساخ والترجمة", "العلاقة بين البنية والوظيفة"], "exercises": "تمارين وثائق تركيب بروتين", "plan": "أسبوعان: دروس ثم منهجية تحليل الوثائق", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "النشاط الإنزيمي والمناعة", "lessons": ["الإنزيمات وخصائصها", "الذات واللاذات", "الاستجابة المناعية الخلطية والخلوية"], "exercises": "تمارين مناعة وإنزيمات من مواضيع سابقة", "plan": "3 أسابيع", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "الاتصال العصبي", "lessons": ["الرسالة العصبية وكامن الراحة والعمل", "المشبك والنقل المشبكي", "تأثير المواد على المشبك"], "exercises": "تمارين منحنيات عصبية", "plan": "أسبوعان", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "التركيب الضوئي والتنفس", "lessons": ["مراحل التركيب الضوئي", "التنفس الخلوي والتخمر", "العلاقة بين الظاهرتين"], "exercises": "تمارين وثائق طاقوية", "plan": "أسبوعان ونصف", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "الجيولوجيا + مواضيع شاملة", "lessons": ["بنية الكرة الأرضية", "النشاط التكتوني", "مواضيع بكالوريا كاملة بالمنهجية"], "exercises": "موضوع كامل كل أسبوع", "plan": "حتى الباك", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}]}, "أدب عربي": {"icon": "📖", "streams": ["علوم تجريبية", "رياضيات", "تقني رياضي"], "levels": [{"title": "النصوص الشعرية", "lessons": ["الشعر في العصر الحديث", "المدارس الشعرية", "تحليل قصيدة بالمنهجية"], "exercises": "تحليل نص شعري كل أسبوع", "plan": "أسبوعان: مدارس ثم تطبيق", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "النصوص النثرية", "lessons": ["المقال والقصة والمسرحية", "خصائص كل جنس أدبي", "تحليل نص نثري"], "exercises": "تحليل نص نثري كل أسبوع", "plan": "أسبوعان", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "القواعد والبلاغة", "lessons": ["الإعراب والبناء", "الصور البيانية والمحسنات", "الأساليب الخبرية والإنشائية"], "exercises": "تمارين قواعد وبلاغة من مواضيع سابقة", "plan": "أسبوعان ونصف", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "مواضيع شاملة", "lessons": ["موضوع بكالوريا كامل بالوقت", "تصحيح نموذجي ومقارنة", "سد ثغرات دفتر الأخطاء"], "exercises": "موضوع أسبوعي", "plan": "حتى الباك", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}]}, "إنجليزية": {"icon": "🇬🇧", "streams": ["علوم تجريبية", "رياضيات", "تقني رياضي"], "levels": [{"title": "الوحدات الأولى + القواعد الأساسية", "lessons": ["Ethics in Business / Safety First", "الأزمنة الأساسية", "منهجية فهم النص"], "exercises": "نصوص فهم + تمارين قواعد", "plan": "أسبوعان", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "الوحدات الوسطى", "lessons": ["Astronomy / Feelings and Emotions", "الشرط والمبني للمجهول", "كتابة فقرة منظمة"], "exercises": "مواضيع جزئية كل أسبوع", "plan": "أسبوعان ونصف", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "الوحدات الأخيرة + الكتابة", "lessons": ["باقي وحدات البرنامج", "Reported Speech والروابط", "Writing: مقال ورسالة"], "exercises": "كتابة موضوع كل أسبوع وتصحيحه", "plan": "أسبوعان", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "مواضيع شاملة", "lessons": ["موضوع بكالوريا كامل بالوقت", "مراجعة المفردات حسب الوحدات", "تصحيح الأخطاء المتكررة"], "exercises": "موضوع أسبوعي", "plan": "حتى الباك", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}]}, "فرنسية": {"icon": "🇫🇷", "streams": ["علوم تجريبية", "رياضيات", "تقني رياضي"], "levels": [{"title": "النص التاريخي والحجاجي", "lessons": ["أنواع النصوص في البرنامج", "منهجية فهم النص", "الروابط المنطقية"], "exercises": "تحليل نص كل أسبوع", "plan": "أسبوعان", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "القواعد الأساسية", "lessons": ["الأزمنة والتصريف", "المبني للمجهول والشرط", "الضمائر والروابط"], "exercises": "تمارين قواعد من مواضيع سابقة", "plan": "أسبوعان ونصف", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "الإنتاج الكتابي", "lessons": ["Compte rendu", "النص الحجاجي", "الرسالة والمقال"], "exercises": "إنتاج كتابي أسبوعي مصحح", "plan": "أسبوعان", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "مواضيع شاملة", "lessons": ["موضوع بكالوريا كامل بالوقت", "مراجعة المفردات", "تصحيح الأخطاء"], "exercises": "موضوع أسبوعي", "plan": "حتى الباك", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}]}, "فلسفة": {"icon": "🧠", "streams": ["علوم تجريبية", "رياضيات", "تقني رياضي"], "levels": [{"title": "الإشكاليات الأولى", "lessons": ["الإحساس والإدراك", "اللغة والفكر", "الذاكرة والخيال"], "exercises": "مقالة تدريبية كل أسبوع", "plan": "أسبوعان", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "الإشكاليات الوسطى", "lessons": ["الشعور واللاشعور", "الحرية والمسؤولية", "العنف والتسامح"], "exercises": "مقالات جدلية واستقصائية", "plan": "أسبوعان ونصف", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "الإشكاليات الأخيرة + المنهجية", "lessons": ["باقي إشكاليات البرنامج", "منهجية المقالة بأنواعها", "تحليل النص الفلسفي"], "exercises": "مقالة كاملة بالوقت", "plan": "أسبوعان", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "مواضيع شاملة", "lessons": ["موضوع بكالوريا كامل", "حفظ الحجج والأقوال الأساسية", "تصحيح المنهجية"], "exercises": "موضوع أسبوعي", "plan": "حتى الباك", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}]}, "تاريخ وجغرافيا": {"icon": "🌍", "streams": ["علوم تجريبية", "رياضيات", "تقني رياضي"], "levels": [{"title": "التاريخ: الوحدة الأولى", "lessons": ["العالم بعد الحرب العالمية الثانية", "الحرب الباردة", "حركات التحرر"], "exercises": "مصطلحات وشخصيات وتواريخ + مقال", "plan": "أسبوعان", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "التاريخ: الجزائر والثورة", "lessons": ["الجزائر قبل الثورة", "الثورة التحريرية ومراحلها", "استعادة السيادة وبناء الدولة"], "exercises": "مقالات تاريخية بالمنهجية", "plan": "أسبوعان ونصف", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "الجغرافيا", "lessons": ["التقدم والتخلف", "المبادلات والتنقلات في العالم", "الجزائر في العالم"], "exercises": "خرائط ورسوم بيانية + مقال جغرافي", "plan": "أسبوعان", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "مواضيع شاملة", "lessons": ["موضوع بكالوريا كامل بالوقت", "مراجعة المصطلحات والخرائط", "تصحيح الأخطاء"], "exercises": "موضوع أسبوعي", "plan": "حتى الباك", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}]}, "شريعة": {"icon": "🕌", "streams": ["علوم تجريبية", "رياضيات", "تقني رياضي"], "levels": [{"title": "العقيدة والأخلاق", "lessons": ["أركان الإيمان وآثارها", "الأخلاق والقيم في الإسلام", "الأسرة والمجتمع"], "exercises": "أسئلة حفظ وفهم من الدروس", "plan": "أسبوع ونصف", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "الفقه والمعاملات", "lessons": ["العبادات وأحكامها", "المعاملات المالية", "الميراث والوصية"], "exercises": "تمارين فقهية تطبيقية", "plan": "أسبوعان", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}, {"title": "السيرة والحضارة + مواضيع", "lessons": ["من سيرة النبي ﷺ والصحابة", "الحضارة الإسلامية", "مواضيع بكالوريا شاملة"], "exercises": "موضوع أسبوعي", "plan": "حتى الباك", "pass": "فهمت الدروس + حليت التمارين + صلحت أخطاءك في دفتر الأخطاء"}]}};
+/* LEVELS_DATA_END */
+let levelDone=loadJSON('lt_levels',{});  // {المادة: [المستويات المجتازة]}
+function renderLevels(){
+  const tree=document.getElementById('levelsTree'); tree.innerHTML='';
+  Object.entries(PROGRAMS).forEach(([subject,program])=>{
+    const done=new Set(levelDone[subject]||[]);
+    const current=program.levels.findIndex((_,i)=>!done.has(i+1))+1; // 0 إذا كمل الكل
+    const head=document.createElement('button'); head.className='subject-head';
+    head.innerHTML='<span>'+program.icon+' '+subject+'</span><span class="prog">'
+      +(done.size>=program.levels.length?'🏆 كملتها':done.size+'/'+program.levels.length+' مستويات')+' ▾</span>';
+    const map=document.createElement('div'); map.className='levels-map';
+    program.levels.forEach((level,i)=>{
+      const n=i+1, state=done.has(n)?'done':(n===current?'current':'locked');
+      const card=document.createElement('div'); card.className='level '+state;
+      let html='<span class="node">'+(state==='done'?'✓':state==='current'?'🔓':'🔒')+'</span>'
+        +'<h4>المستوى '+n+': '+level.title+'</h4>';
+      if(state==='locked'){
+        html+='<p>مقفل — اجتز المستوى '+(n-1)+' باش يتفتح.</p>';
+      }else{
+        html+='<ul>'+level.lessons.map(l=>'<li>'+l+'</li>').join('')+'</ul>'
+          +'<p>✏️ <b>التمارين:</b> '+level.exercises+'</p>'
+          +'<p>📅 <b>الخطة:</b> '+level.plan+'</p>';
+        if(state==='current'){
+          html+='<div class="gate">'
+            +'<label><input type="checkbox" class="gate-check"> فهمت دروس هذا المستوى</label>'
+            +'<label><input type="checkbox" class="gate-check"> حليت تمارين المستوى</label>'
+            +'<label><input type="checkbox" class="gate-check"> صلحت أخطائي في دفتر الأخطاء</label>'
+            +'<button class="btn gold-btn" style="margin-top:4px">🎉 اجتزت المستوى '+n+' — افتح اللي بعدو</button>'
+            +'</div>';
+        }else{
+          html+='<p>✅ اجتزتو. واصل، راك تبني صح.</p>';
+        }
+      }
+      card.innerHTML=html;
+      if(state==='current'){
+        card.querySelector('button').onclick=()=>{
+          const checks=[...card.querySelectorAll('.gate-check')];
+          if(!checks.every(c=>c.checked)){
+            if(tg) tg.showAlert('علّم على الشروط الثلاثة أولًا: فهمت، حليت، صلحت أخطاءك.');
+            return;
+          }
+          haptic();
+          levelDone[subject]=[...done,n];
+          localStorage.setItem('lt_levels',JSON.stringify(levelDone));
+          addWin('🗺️ اجتزت المستوى '+n+' في '+subject);
+          sendToBot({action:'level_complete',subject:subject,level:n},
+            'تسجل تقدمك هنا. في البوت اضغط «اجتزت المستوى» باش يتسجل عند الأستاذ ثاني.');
+          renderLevels();
+          [...document.querySelectorAll('.levels-map')].forEach(m=>{
+            if(m.previousSibling && m.previousSibling.textContent.includes(subject)) m.classList.add('open');
+          });
+        };
+      }
+      map.appendChild(card);
+    });
+    head.onclick=()=>{ haptic(); map.classList.toggle('open'); };
+    tree.appendChild(head); tree.appendChild(map);
+  });
+}
+renderLevels();
+if(location.hash==='#levels') show('levels');
 
 /* ===== رفيق ===== */
 function askRafiq(){
