@@ -176,6 +176,26 @@ textarea{width:100%;border:1.5px solid var(--gold);border-radius:14px;padding:13
 .gate label{display:flex;gap:9px;align-items:center;font-size:14px;background:var(--cream);
   border:1px solid var(--gold);border-radius:11px;padding:10px 12px;cursor:pointer}
 .gate input{width:19px;height:19px;accent-color:var(--gold-dark)}
+/* ===== الشارات والترتيبات ===== */
+.badge-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.honor-badge{position:relative;background:var(--surface);border:1px solid var(--border);
+  border-radius:17px;padding:16px 12px;text-align:center;box-shadow:var(--shadow-sm)}
+.honor-badge .medal{width:58px;height:58px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;
+  font-size:29px;background:linear-gradient(150deg,#EDE6D4,#D8CBA8);border:2px solid var(--gold-deep)}
+.honor-badge h3{font-size:15px;margin-bottom:4px}
+.honor-badge p{font-size:12.5px;color:var(--muted);line-height:1.8}
+.honor-badge.earned{border:2px solid var(--gold-deep);background:linear-gradient(150deg,#FBF6E9,var(--cream))}
+.honor-badge.earned .medal{background:radial-gradient(circle at 35% 30%,#FFF8E6,var(--gold) 55%,var(--gold-deep));
+  box-shadow:0 8px 22px rgba(184,152,93,.4)}
+.honor-badge.locked{opacity:.62}
+.honor-badge .state{position:absolute;top:9px;left:10px;font-size:15px}
+.rank-cat{display:flex;gap:12px;align-items:flex-start}
+.rank-cat .ic{flex:0 0 44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:21px;
+  background:linear-gradient(150deg,var(--navy),var(--navy-deep));border:1px solid rgba(230,212,178,.6)}
+.league-note{border:1.5px dashed var(--gold-deep);background:var(--cream);border-radius:16px;
+  padding:15px 16px;line-height:2;font-size:14px;margin-bottom:12px}
+select{width:100%;border:1.5px solid var(--gold);border-radius:14px;padding:13px 15px;
+  font-family:inherit;font-size:15px;background:var(--surface);color:var(--navy);outline:none}
 .faq details{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:15px 17px;margin-bottom:9px;box-shadow:var(--shadow-sm)}
 .faq summary{font-weight:700;cursor:pointer;font-size:15px}
 .faq p{margin-top:8px;font-size:14px;color:var(--muted);line-height:1.9}
@@ -222,6 +242,7 @@ textarea{width:100%;border:1.5px solid var(--gold);border-radius:14px;padding:13
     <div class="card feat"><div class="ic">🧪</div><div><h3>مختبرات تعلّم تفاعلية</h3><p>محاكاة في الفيزياء والرياضيات والكيمياء والعلوم.</p></div></div>
     <div class="card feat"><div class="ic">🏆</div><div><h3>تحديات وسلسلة التزام</h3><p>تحدي أسبوعي وطالب الأسبوع، وكل واحد يقارن روحو بروحو.</p></div></div>
     <div class="card feat"><div class="ic">🔥</div><div><h3>قسم التحفيز</h3><p>جرعة صباح كل نهار، وزر «أنا تعبان» يرجعك كي تطيح. كي تطيح، هنا ترجع توقف.</p></div></div>
+    <div class="card feat" onclick="show('honors')"><div class="ic">🏅</div><div><h3>الشارات والترتيبات</h3><p>شارات على إنجاز حقيقي، وترتيبات بفئات داخل دوري صغير قريب من مستواك.</p></div></div>
   </section>
 
   <!-- المواد والمستويات -->
@@ -302,6 +323,39 @@ textarea{width:100%;border:1.5px solid var(--gold);border-radius:14px;padding:13
     <div id="winsList"></div>
   </section>
 
+  <!-- الشارات والترتيبات -->
+  <section id="honors">
+    <h2>الشارات والترتيبات<span class="rule"></span></h2>
+    <p class="lead">ماشي ترتيب عام واحد يحبط الجدد. الشارة تتربح بإنجاز حقيقي، والترتيب بفئات داخل دوري صغير من طلبة قريبين من مستواك.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="n" id="honorBadgeCount">0</div><div class="l">🏅 شارات في رصيدك</div></div>
+      <div class="stat"><div class="n" id="honorLevels">0</div><div class="l">🗺️ مستويات مجتازة</div></div>
+      <div class="stat"><div class="n" id="honorLeague">الانطلاق</div><div class="l">🏆 دوريك الصغير</div></div>
+    </div>
+
+    <h2>🏅 شاراتي<span class="rule"></span></h2>
+    <p class="lead">الشارات ما تروحش. حتى إذا طاحت السلسلة، إنجازك يبقى محفوظ.</p>
+    <div class="badge-grid" id="badgeGrid"></div>
+
+    <div class="card gold" style="margin-top:14px">
+      <h3>⚔️ قضيت على خطأ</h3>
+      <p>صلحت خطأ في دفتر الأخطاء وعاودت حلّيت تمرين كيفو؟ سجلها واربح شارتك.</p>
+      <select id="mistakeSubject" aria-label="مادة الخطأ"></select>
+      <button class="btn gold-btn" onclick="mistakeFixed()">⚔️ سجل القضاء على الخطأ</button>
+      <p id="mistakeCount" style="margin-top:9px"></p>
+    </div>
+
+    <h2>🏆 ترتيبات دوريك<span class="rule"></span></h2>
+    <div class="league-note">دوريك يتكون من أقرب الطلبة لتقدمك، حتى 10 طلبة. الطالب الجديد ما يتقارنش مع بطل قريب يكمل البرنامج.</div>
+    <div class="card rank-cat"><div class="ic">🔥</div><div><h3>الأكثر انضباطًا</h3><p>أيام النشاط في آخر 7 أيام، ومن بعد طول السلسلة.</p></div></div>
+    <div class="card rank-cat"><div class="ic">📈</div><div><h3>أكبر تقدم</h3><p>المستويات المجتازة والمهام المكتملة في آخر 7 أيام.</p></div></div>
+    <div class="card rank-cat"><div class="ic">🦅</div><div><h3>أفضل رجوع</h3><p>الرجوع بعد غياب 3 أيام ولا أكثر، والاستمرار من بعدو.</p></div></div>
+    <div class="card rank-cat"><div class="ic">👑</div><div><h3>بطل الأسبوع في كل مادة</h3><p>أكثر طالب اجتاز مستويات في المادة خلال الأسبوع.</p></div></div>
+    <button class="btn gold-btn" onclick="openRankings()">🏆 شوف ترتيبك الحي في البوت</button>
+    <button class="btn" onclick="openBadges()">🏅 شوف شاراتك المحفوظة في البوت</button>
+  </section>
+
   <!-- الباقات -->
   <section id="plans">
     <h2>باقات الاشتراك<span class="rule"></span></h2>
@@ -355,7 +409,7 @@ textarea{width:100%;border:1.5px solid var(--gold);border-radius:14px;padding:13
 <nav>
   <button class="active" data-t="home" onclick="show('home')"><span class="ic">🏠</span>الرئيسية</button>
   <button data-t="levels" onclick="show('levels')"><span class="ic">🗺️</span>المواد</button>
-  <button data-t="library" onclick="show('library')"><span class="ic">📚</span>المكتبة</button>
+  <button data-t="honors" onclick="show('honors')"><span class="ic">🏅</span>الشارات</button>
   <button data-t="tasks" onclick="show('tasks')"><span class="ic">✅</span>مهامي</button>
   <button data-t="motivation" onclick="show('motivation')"><span class="ic">🔥</span>التحفيز</button>
   <button data-t="rafiq" onclick="show('rafiq')"><span class="ic">🤖</span>رفيق</button>
@@ -372,6 +426,7 @@ function show(id){
   document.querySelectorAll('main section').forEach(s=>s.classList.toggle('active', s.id===id));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active', b.dataset.t===id));
   if (id==='favorites') renderFavorites();
+  if (id==='honors') renderHonors();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function sendToBot(payload, fallback){
@@ -639,6 +694,104 @@ function renderLevels(){
 }
 renderLevels();
 if(location.hash==='#levels') show('levels');
+
+/* ===== الشارات والترتيبات ===== */
+let mistakeFixes=loadJSON('lt_mistake_fixes',[]);
+const HONOR_BADGES=[
+ ['first_level','🌱','أول خطوة','اجتزت أول مستوى في أي مادة'],
+ ['streak_7','🔥','سلسلة 7 أيام','حافظت على الانضباط 7 أيام متتالية'],
+ ['streak_30','👑','سلسلة 30 يوم','حافظت على الانضباط 30 يوم متتالية'],
+ ['comeback','🦅','أفضل رجوع','رجعت بعد غياب 3 أيام ولا أكثر'],
+ ['mistake_slayer','⚔️','قضيت على خطأ','صلحت خطأ من دفتر الأخطاء'],
+ ['subject_champion','🏆','بطل مادة','كملت مستويات مادة كاملة']
+];
+function maxStreakLocal(){
+  const days=[...new Set([...motDays,...shieldDays])].sort();
+  let best=0,run=0,prev=null;
+  days.forEach(day=>{
+    const current=new Date(day+'T00:00:00');
+    run=(prev && (current-prev)===864e5)?run+1:1;
+    best=Math.max(best,run); prev=current;
+  });
+  return best;
+}
+function hasComebackLocal(){
+  const days=[...motDays].sort();
+  return days.some((day,i)=>i>0 &&
+    (new Date(day+'T00:00:00')-new Date(days[i-1]+'T00:00:00'))/864e5-1>=3);
+}
+function earnedBadgesLocal(){
+  const totalLevels=Object.values(levelDone).reduce((sum,levels)=>sum+levels.length,0);
+  const champions=Object.entries(PROGRAMS)
+    .filter(([subject,program])=>(levelDone[subject]||[]).length>=program.levels.length)
+    .map(([subject])=>subject);
+  return {
+    totalLevels:totalLevels,
+    champions:champions,
+    earned:{
+      first_level:totalLevels>=1,
+      streak_7:maxStreakLocal()>=7,
+      streak_30:maxStreakLocal()>=30,
+      comeback:hasComebackLocal(),
+      mistake_slayer:mistakeFixes.length>=1,
+      subject_champion:champions.length>=1
+    }
+  };
+}
+function leagueName(totalLevels){
+  if(totalLevels<=2) return 'الانطلاق';
+  if(totalLevels<=7) return 'التقدم';
+  if(totalLevels<=15) return 'المتقدمين';
+  return 'الأبطال';
+}
+function renderHonors(){
+  const state=earnedBadgesLocal();
+  const earnedCount=Object.values(state.earned).filter(Boolean).length
+    + Math.max(0,state.champions.length-1);
+  document.getElementById('honorBadgeCount').textContent=earnedCount;
+  document.getElementById('honorLevels').textContent=state.totalLevels;
+  document.getElementById('honorLeague').textContent=leagueName(state.totalLevels);
+  const grid=document.getElementById('badgeGrid'); grid.innerHTML='';
+  HONOR_BADGES.forEach(([key,icon,name,desc])=>{
+    const earned=state.earned[key];
+    const card=document.createElement('div');
+    card.className='honor-badge '+(earned?'earned':'locked');
+    const extra=(key==='subject_champion'&&state.champions.length)
+      ? '<p><b>'+state.champions.join('، ')+'</b></p>' : '';
+    card.innerHTML='<span class="state">'+(earned?'✅':'🔒')+'</span>'
+      +'<div class="medal">'+icon+'</div><h3>'+name+'</h3><p>'+desc+'</p>'+extra;
+    grid.appendChild(card);
+  });
+  const select=document.getElementById('mistakeSubject');
+  if(!select.options.length){
+    Object.entries(PROGRAMS).forEach(([subject,program])=>{
+      const option=document.createElement('option');
+      option.value=subject; option.textContent=program.icon+' '+subject;
+      select.appendChild(option);
+    });
+  }
+  document.getElementById('mistakeCount').textContent=mistakeFixes.length
+    ? '⚔️ قضيت على '+mistakeFixes.length+' أخطاء حتى دروك.'
+    : 'أول خطأ تصلحو يفتح لك شارة «قضيت على خطأ».';
+}
+function mistakeFixed(){
+  haptic();
+  const subject=document.getElementById('mistakeSubject').value;
+  mistakeFixes.unshift({d:dayKey(new Date()),subject:subject});
+  localStorage.setItem('lt_mistake_fixes',JSON.stringify(mistakeFixes.slice(0,200)));
+  addWin('⚔️ قضيت على خطأ في '+subject);
+  renderHonors();
+  sendToBot({action:'mistake_fixed',subject:subject},
+    'تسجلت هنا. في البوت اضغط «قضيت على خطأ» باش تتحفظ شارتك عند الأستاذ ثاني.');
+}
+function openRankings(){
+  sendToBot({action:'rankings'},'افتح المنصة من داخل بوت تلغرام باش تشوف ترتيبك الحي.');
+}
+function openBadges(){
+  sendToBot({action:'badges'},'افتح المنصة من داخل بوت تلغرام باش تشوف شاراتك المحفوظة.');
+}
+renderHonors();
+if(location.hash==='#honors') show('honors');
 
 /* ===== رفيق ===== */
 function askRafiq(){
