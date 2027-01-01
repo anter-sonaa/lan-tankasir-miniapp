@@ -102,6 +102,7 @@ h2 .rule{display:block;width:56px;height:3px;border-radius:2px;margin-top:6px;
 .progress i{display:block;height:100%;width:0;border-radius:99px;transition:width .5s ease;
   background:linear-gradient(90deg,var(--gold-dark),var(--gold-deep),var(--gold))}
 
+
 /* ===== رفيق ===== */
 .chat{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
 .msg{max-width:86%;padding:12px 15px;border-radius:17px;font-size:14.5px;line-height:1.9;box-shadow:var(--shadow-sm);animation:fade .3s ease}
@@ -199,6 +200,31 @@ select{width:100%;border:1.5px solid var(--gold);border-radius:14px;padding:13px
 .faq details{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:15px 17px;margin-bottom:9px;box-shadow:var(--shadow-sm)}
 .faq summary{font-weight:700;cursor:pointer;font-size:15px}
 .faq p{margin-top:8px;font-size:14px;color:var(--muted);line-height:1.9}
+
+/* ===== تطوير الواجهة الاحترافية ===== */
+body{background:linear-gradient(180deg,#F3EFE4 0,#FAF9F3 280px);letter-spacing:.1px}
+.hero{padding:42px 20px 30px;border-bottom:1px solid var(--gold-deep)}
+.hero .shield{width:72px;height:85px;animation:none}
+.hero h1{font-size:46px;letter-spacing:.5px}
+.card{border-radius:14px;padding:20px}
+.btn{border-radius:11px;letter-spacing:.2px}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.quick{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:16px 13px;text-align:right;color:var(--navy);box-shadow:var(--shadow-sm)}
+.quick b{display:block;font-size:15px;margin-bottom:5px}.quick span{font-size:12.5px;color:var(--muted);line-height:1.7}
+.quick.primary{background:linear-gradient(150deg,var(--navy-soft),var(--navy-deep));color:var(--ivory);border-color:rgba(230,212,178,.55)}
+.quick.primary span{color:var(--cream)}
+.panel{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:18px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.panel h3{margin-bottom:7px}.panel p,.panel li{font-size:14px;color:var(--muted);line-height:1.95}
+.panel ul{margin-right:18px}.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.chip{border:1px solid var(--gold);background:var(--cream);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600}
+.chip button{border:none;background:none;font:inherit;color:inherit}
+select,input[type=text],input[type=url]{width:100%;border:1.5px solid var(--gold);border-radius:11px;padding:13px 15px;font-family:inherit;font-size:15px;background:var(--surface);color:var(--navy);outline:none;margin-bottom:10px}
+.field-label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 6px}
+.result{border:1.5px solid var(--gold-deep);background:linear-gradient(150deg,#FBF6E9,var(--cream));border-radius:14px;padding:17px;line-height:1.95;font-size:14px}
+.tier{border-right:3px solid var(--gold-deep);padding:3px 12px;margin:12px 0}.tier b{color:var(--navy)}
+.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:var(--cream);border:1px solid var(--gold);border-radius:12px;padding:13px}.metric b{display:block;font-size:15px}.metric span{font-size:12.5px;color:var(--muted);line-height:1.7}
+.notice{border:1px dashed var(--gold-deep);background:#FFFDF7;border-radius:12px;padding:14px;line-height:1.9;font-size:13.5px;color:var(--muted)}
+@media(max-width:380px){.quick-grid,.metric-grid{grid-template-columns:1fr}.hero h1{font-size:40px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -226,6 +252,14 @@ select{width:100%;border:1.5px solid var(--gold);border-radius:14px;padding:13px
       <p>خطة على حساب مستواك، مهام يومية واضحة، تقرير في دقيقة، وبطاقة تقييم أسبوعية توريك تقدمك.</p>
       <button class="btn gold-btn" onclick="show('plans')">ابدأ رحلتك الآن ◆</button>
     </div>
+    <div class="quick-grid">
+      <button class="quick primary" onclick="show('tips')"><b>🧭 نصائح الاستخدام</b><span>ابدأ من هنا: كيف تستعمل الخطة والتمارين والتقرير بفعالية.</span></button>
+      <button class="quick" onclick="show('papers')"><b>🗂️ مواضيع البكالوريا</b><span>شعبة ← سنة ← مادة، مع منهجية الحل والتصحيح.</span></button>
+      <button class="quick" onclick="show('exercises')"><b>✏️ مصادر التمارين</b><span>سلاسل متدرجة حسب المادة والمستوى ومعايير جودة واضحة.</span></button>
+      <button class="quick" onclick="show('exam')"><b>🎥 غرفة الاختبارات</b><span>اختبارات مباشرة بمكالمة، تسجيل حضور وقواعد جلسة.</span></button>
+      <button class="quick" onclick="show('teacher')"><b>🛡️ لوحة الأستاذ</b><span>حالة كل طالب وتقدمه وآخر نشاطه وتنبيهات المتابعة.</span></button>
+      <button class="quick" onclick="show('motivation')"><b>◆ الأداء والاستمرارية</b><span>نظام ناضج لقياس التقدم ومعالجة التراجع مبكرًا.</span></button>
+    </div>
     <h2>أهدافنا وطريقة العمل<span class="rule"></span></h2>
     <p class="lead">أربع خطوات من الفوضى إلى الانضباط، ومن الانضباط إلى النجاح.</p>
     <div class="steps">
@@ -241,7 +275,7 @@ select{width:100%;border:1.5px solid var(--gold);border-radius:14px;padding:13px
     <div class="card feat"><div class="ic">🧠</div><div><h3>ذاكرة ذكية ودفتر أخطاء</h3><p>مراجعة متباعدة وتسجيل كل خطأ باش ما يتعاودش.</p></div></div>
     <div class="card feat"><div class="ic">🧪</div><div><h3>مختبرات تعلّم تفاعلية</h3><p>محاكاة في الفيزياء والرياضيات والكيمياء والعلوم.</p></div></div>
     <div class="card feat"><div class="ic">🏆</div><div><h3>تحديات وسلسلة التزام</h3><p>تحدي أسبوعي وطالب الأسبوع، وكل واحد يقارن روحو بروحو.</p></div></div>
-    <div class="card feat"><div class="ic">🔥</div><div><h3>قسم التحفيز</h3><p>جرعة صباح كل نهار، وزر «أنا تعبان» يرجعك كي تطيح. كي تطيح، هنا ترجع توقف.</p></div></div>
+    <div class="card feat"><div class="ic">🔥</div><div><h3>الأداء والاستمرارية</h3><p>مؤشرات يومية، سجل تقدم، وإجراء إعادة ضبط عند التراجع.</p></div></div>
     <div class="card feat" onclick="show('science')"><div class="ic">🔬</div><div><h3>المتابعة العلمية الخاصة</h3><p>رياضيات، علوم، فيزياء، هندسة: كل مادة بقسمها ومستوياتها المقفلة ومهامها ودفتر أخطائها وشاراتها.</p></div></div>
     <div class="card feat" onclick="show('honors')"><div class="ic">🏅</div><div><h3>الشارات والترتيبات</h3><p>شارات على إنجاز حقيقي، وترتيبات بفئات داخل دوري صغير قريب من مستواك.</p></div></div>
   </section>
@@ -289,46 +323,46 @@ select{width:100%;border:1.5px solid var(--gold);border-radius:14px;padding:13px
 
   <!-- التحفيز -->
   <section id="motivation">
-    <h2>التحفيز<span class="rule"></span></h2>
-    <p class="lead">كي تطيح، هنا ترجع توقف. ماشي اقتباسات، نظام يوقف معاك في لحظة الضعف.</p>
+    <h2>الأداء والاستمرارية<span class="rule"></span></h2>
+    <p class="lead">مؤشرات واضحة وإجراءات عملية للحفاظ على التقدم ومعالجة التراجع مبكرًا.</p>
 
     <div class="stats">
-      <div class="stat"><div class="n" id="stStreak">0</div><div class="l">🔥 سلسلتك (نهار)</div></div>
-      <div class="stat"><div class="n" id="stTotal">0</div><div class="l">🏆 أيام في رصيدك</div></div>
-      <div class="stat"><div class="n" id="stShields">0</div><div class="l">🛡️ دروع السلسلة</div></div>
+      <div class="stat"><div class="n" id="stStreak">0</div><div class="l">أيام الاستمرارية</div></div>
+      <div class="stat"><div class="n" id="stTotal">0</div><div class="l">أيام موثقة</div></div>
+      <div class="stat"><div class="n" id="stShields">0</div><div class="l">أيام حماية</div></div>
     </div>
-    <p class="lead" style="margin-top:10px">الدرع يتربح كل 7 أيام انضباط ويحميك نهار غياب واحد بلا ما تطيح السلسلة. وإذا طاحت، رصيدك يبقى: ابدا الجولة الجاية اليوم.</p>
+    <p class="lead" style="margin-top:10px">يُحتسب يوم حماية كل 7 أيام انضباط ليغطي غيابًا واحدًا. السجل التاريخي لا يُحذف عند انقطاع السلسلة.</p>
 
     <div class="card navy">
-      <h3 style="text-align:center">🌅 جرعة الصباح</h3>
+      <h3 style="text-align:center">توجيه بداية اليوم</h3>
       <p class="verse" id="doseVerse"></p>
       <p class="verse-ref" id="doseRef"></p>
       <p class="dose-line" id="doseLine"></p>
-      <button class="btn gold-btn" id="startBtn" onclick="morningStart()">🌅 بديت اليوم</button>
+      <button class="btn gold-btn" id="startBtn" onclick="morningStart()">بدء جلسة اليوم</button>
     </div>
 
     <div class="card gold">
-      <h3>🆘 أنا تعبان</h3>
-      <p>ما كاش عيب في التعب، العيب توقف وحدك بلا ما تقول. اختر حالتك وخد بروتوكول 3 دقائق ومهمة صغيرة ترجع بيها.</p>
+      <h3>إعادة الضبط عند التراجع</h3>
+      <p>حدّد نوع التراجع بدقة للحصول على إجراء عملي ومهمة استرجاع محددة.</p>
       <div class="mood-grid">
-        <button class="mood" onclick="tired(this,'تعبان')">😩 تعبان</button>
-        <button class="mood" onclick="tired(this,'محبط')">😞 محبط</button>
-        <button class="mood" onclick="tired(this,'خايف')">😨 خايف</button>
-        <button class="mood" onclick="tired(this,'ضايع')">🧭 ضايع</button>
+        <button class="mood" onclick="tired(this,'تعبان')">إجهاد</button>
+        <button class="mood" onclick="tired(this,'محبط')">انخفاض دافعية</button>
+        <button class="mood" onclick="tired(this,'خايف')">قلق الامتحان</button>
+        <button class="mood" onclick="tired(this,'ضايع')">تشتت الأولويات</button>
       </div>
       <div class="protocol" id="protocol"></div>
     </div>
 
     <div class="card">
-      <h3>💌 رسالة من نفسي</h3>
-      <p>اكتب لنفسك في نهار الضعف: علاش راني نقرا؟ واش نحب نولي؟ ترجع لك كي تتعب وليلة الباك.</p>
-      <textarea id="selfText" maxlength="1000" placeholder="يا نفسي، راني نقرا على خاطر…"></textarea>
-      <button class="btn" onclick="saveSelf()">احفظ رسالتي</button>
+      <h3>رسالة الهدف الشخصي</h3>
+      <p>وثّق سبب عملك والنتيجة التي تبنيها؛ تُعرض عند التراجع وقبل الامتحان.</p>
+      <textarea id="selfText" maxlength="1000" placeholder="هدفي هو…، وأعمل عليه لأن…"></textarea>
+      <button class="btn" onclick="saveSelf()">حفظ رسالة الهدف</button>
       <div class="self-saved" id="selfSaved"></div>
     </div>
 
-    <h2>🏆 دفتر الانتصارات<span class="rule"></span></h2>
-    <p class="lead">شوف واش درت من نهار بديت. كي تحس روحك ما تقدمتش، الأرقام تكذبك.</p>
+    <h2>سجل التقدم<span class="rule"></span></h2>
+    <p class="lead">سجل موثق للجلسات والمستويات والأخطاء المصححة، يُراجع عند تقييم التقدم.</p>
     <div id="winsList"></div>
   </section>
 
@@ -363,6 +397,70 @@ select{width:100%;border:1.5px solid var(--gold);border-radius:14px;padding:13px
     <div class="card rank-cat"><div class="ic">👑</div><div><h3>بطل الأسبوع في كل مادة</h3><p>أكثر طالب اجتاز مستويات في المادة خلال الأسبوع.</p></div></div>
     <button class="btn gold-btn" onclick="openRankings()">🏆 شوف ترتيبك الحي في البوت</button>
     <button class="btn" onclick="openBadges()">🏅 شوف شاراتك المحفوظة في البوت</button>
+  </section>
+
+
+  <section id="tips">
+    <h2>نصائح الاستخدام<span class="rule"></span></h2>
+    <p class="lead">استعمل المنصة كنظام متابعة، لا كمخزن ملفات.</p>
+    <div class="panel"><h3>1. ابدأ من مستواك الحالي</h3><p>اشتغل على المستوى المفتوح فقط؛ تجاوز الأساسيات يصنع ثغرات تظهر في المواضيع الشاملة.</p></div>
+    <div class="panel"><h3>2. ثلاث مهام قابلة للإنجاز</h3><p>الأولوية للإكمال اليومي، لا لكمية مبالغ فيها تنهار بعد يومين.</p></div>
+    <div class="panel"><h3>3. التمرين لا ينتهي عند الحل</h3><p>صحّح، حدّد نوع الخطأ، سجّله، ثم أعد تمرينًا مشابهًا بعد 48 ساعة.</p></div>
+    <div class="panel"><h3>4. المواضيع السابقة بزمن الامتحان</h3><p>حلّ الموضوع كاملًا دون توقف، قارن بالتصحيح، ودوّن نقاط ضياع النقاط.</p></div>
+    <div class="panel"><h3>5. التقرير اليومي بصدق</h3><p>الدقائق والتركيز والصعوبة بيانات يستعملها الأستاذ لتعديل خطتك.</p></div>
+    <div class="panel"><h3>6. أبلغ عن التراجع مبكرًا</h3><p>استعمل قسم الاستمرارية أو راسل الأستاذ قبل أن يتحول يوم ضعيف إلى أسبوع ضائع.</p></div>
+    <div class="result"><b>القاعدة:</b> درس مفهوم + تمرين مصحّح + خطأ موثّق = تقدم قابل للقياس.</div>
+  </section>
+
+  <section id="papers">
+    <h2>مواضيع البكالوريا بالحلول<span class="rule"></span></h2>
+    <p class="lead">أرشيف منظم بدقة: اختر الشعبة، ثم السنة، ثم المادة.</p>
+    <label class="field-label" for="paperStream">الشعبة</label><select id="paperStream" onchange="renderPaperYears()"></select>
+    <label class="field-label" for="paperYear">السنة</label><select id="paperYear" onchange="renderPaperSubjects()"></select>
+    <label class="field-label" for="paperSubject">المادة</label><select id="paperSubject" onchange="renderPaperResult()"></select>
+    <div id="paperResult"></div>
+    <button class="btn gold-btn" onclick="openPapersBot()">🗂️ افتح الأرشيف واطلب الملف في البوت</button>
+  </section>
+
+  <section id="exercises">
+    <h2>مصادر التمارين حسب المستوى<span class="rule"></span></h2>
+    <p class="lead">كل مادة بمستوياتها، وكل مستوى بأربع طبقات: تأسيس، تطبيق، بكالوريا، تفوق.</p>
+    <label class="field-label" for="exerciseSubject">المادة</label><select id="exerciseSubject" onchange="renderExerciseLevels()"></select>
+    <label class="field-label" for="exerciseLevel">المستوى</label><select id="exerciseLevel" onchange="renderExercisePlan()"></select>
+    <div id="exercisePlan"></div>
+    <div class="panel"><h3>معايير اختيار التمارين</h3><ul>
+      <li>لا تمرين دون هدف واضح من درس أو مهارة.</li><li>الأولوية للمصدر الرسمي ثم السلاسل الموثوقة.</li>
+      <li>كل سلسلة لها تصحيح أو معايير تحقق.</li><li>التدرج إلزامي ولا قفز إلى التفوق قبل التأسيس.</li>
+      <li>الخطأ المتكرر يتحول إلى إعادة بعد 48 ساعة.</li></ul></div>
+  </section>
+
+  <section id="exam">
+    <h2>غرفة الاجتماعات والاختبارات<span class="rule"></span></h2>
+    <p class="lead">اختبارات مباشرة أونلاين بمكالمة وتحت إشراف الأستاذ.</p>
+    <div class="card navy"><h3>جلسة اختبار مباشرة</h3><p>موضوع محدد، زمن صارم، حضور مسجل، وتصحيح ومراجعة أخطاء بعد الجلسة.</p>
+    <button class="btn gold-btn" onclick="openExamBot()">🎥 عرض الجلسات وتسجيل الحضور في البوت</button></div>
+    <div class="panel"><h3>قواعد الجلسة</h3><ul>
+      <li>الدخول قبل الموعد بخمس دقائق بالاسم الكامل.</li>
+      <li>الكاميرا والميكروفون حسب تعليمات الأستاذ.</li>
+      <li>ممنوع استعمال الحلول أو المساعدة الخارجية أثناء الاختبار.</li>
+      <li>تسليم الإجابة بالطريقة المحددة عند انتهاء الزمن.</li>
+      <li>النتيجة والأخطاء تُراجع في المتابعة الفردية.</li></ul></div>
+    <div class="notice">الأستاذ يجدول الجلسة من لوحته في البوت: العنوان، المادة، الشعبة، الموعد، المدة ورابط المكالمة. يصل إشعار للمشتركين، ويظهر التسجيل ورابط الدخول في غرفة الاختبارات.</div>
+  </section>
+
+  <section id="teacher">
+    <h2>لوحة الأستاذ<span class="rule"></span></h2>
+    <p class="lead">واجهة متابعة مهنية لمعرفة حالة كل طالب أين وصل وكيف يدرس.</p>
+    <div class="metric-grid">
+      <div class="metric"><b>الحالة العامة</b><span>الطلبة، المشتركون النشطون، النشطون اليوم وطلبات المراجعة.</span></div>
+      <div class="metric"><b>ملف كل طالب</b><span>الشعبة، الهدف، الاشتراك، آخر نشاط والسلسلة.</span></div>
+      <div class="metric"><b>حجم الدراسة</b><span>التقارير والدقائق والتركيز في آخر 7 و30 يومًا.</span></div>
+      <div class="metric"><b>التقدم الأكاديمي</b><span>المستويات المجتازة حسب المادة، الشارات والمهام.</span></div>
+      <div class="metric"><b>الصعوبات</b><span>آخر الصعوبات الموثقة في تقارير الطالب.</span></div>
+      <div class="metric"><b>تنبيهات التدخل</b><span>غياب 3 أيام، تراجع متكرر، تركيز أو إنجاز منخفض.</span></div>
+    </div>
+    <div class="notice" style="margin-top:12px">البيانات الحية محفوظة في قاعدة البوت وتُعرض للأستاذ فقط بعد التحقق من هويته؛ لا تُعرض بيانات الطلبة داخل هذه الصفحة العامة.</div>
+    <button class="btn gold-btn" onclick="openTeacherBot()">🛡️ افتح لوحة الأستاذ الحية في البوت</button>
   </section>
 
   <!-- الباقات -->
@@ -441,7 +539,7 @@ select{width:100%;border:1.5px solid var(--gold);border-radius:14px;padding:13px
   <button data-t="levels" onclick="show('levels')"><span class="ic">🗺️</span>المواد</button>
   <button data-t="honors" onclick="show('honors')"><span class="ic">🏅</span>الشارات</button>
   <button data-t="tasks" onclick="show('tasks')"><span class="ic">✅</span>مهامي</button>
-  <button data-t="motivation" onclick="show('motivation')"><span class="ic">🔥</span>التحفيز</button>
+  <button data-t="motivation" onclick="show('motivation')"><span class="ic">◆</span>الاستمرارية</button>
   <button data-t="rafiq" onclick="show('rafiq')"><span class="ic">🤖</span>رفيق</button>
   <button data-t="plans" onclick="show('plans')"><span class="ic">💳</span>الباقات</button>
 </nav>
@@ -547,19 +645,19 @@ renderTasks();
 /* ===== التحفيز ===== */
 /* نفس قائمة الجرعات في content.py — بدّل في البلاصتين مع بعض */
 const DOSES=[
- ['﴿إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾','الشرح ٦','العسر اللي راك فيه اليوم ماشي النهاية، هو الطريق. ابدا بمهمة وحدة برك.'],
- ['﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾','طه ١١٤','كل درس تفهمو اليوم يقرّبك من المعدل اللي حلمت بيه. ما تستناش الرغبة، ابدا.'],
- ['﴿وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ﴾','النجم ٣٩','ما كاش حظ في الباك، كاين سعي. سعي اليوم هو علامة الغدوة.'],
- ['﴿إِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ مَنْ أَحْسَنَ عَمَلًا﴾','الكهف ٣٠','حتى التمرين اللي غلطت فيه اليوم أجرو محفوظ إذا صلحتو. كمّل.'],
- ['﴿إِنَّ اللَّهَ مَعَ الصَّابِرِينَ﴾','البقرة ١٥٣','الصبر ماشي تستنى، الصبر تقرا وانت تعبان. راك ماشي وحدك.'],
- ['﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا﴾','الشرح ٥','نهار صعيب ما يعنيش عام صعيب. خطوة صغيرة اليوم خير من نية كبيرة غدوة.'],
- ['﴿وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ﴾','التوبة ١٠٥','خدمتك اليوم تشاف، حتى لو حتى واحد ما شافك. ابدا دقيقة وحدة.']
+ ['﴿إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾','الشرح ٦','الضغط الحالي مرحلة عمل، لا حكم نهائي على قدراتك. حدّد مهمة واحدة وأنجزها بتركيز.'],
+ ['﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾','طه ١١٤','التقدم يتراكم من جلسات منتظمة، لا من انتظار الدافع. ابدأ بالجلسة المقررة اليوم.'],
+ ['﴿وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ﴾','النجم ٣٩','النتيجة تُبنى بساعات عمل موثقة ومراجعة صادقة للأخطاء.'],
+ ['﴿إِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ مَنْ أَحْسَنَ عَمَلًا﴾','الكهف ٣٠','الخطأ الذي يُحلّل ويُصحّح جزء من التعلم؛ وثّقه ثم أعد المحاولة.'],
+ ['﴿إِنَّ اللَّهَ مَعَ الصَّابِرِينَ﴾','البقرة ١٥٣','الاستمرارية تعني خفض الحمل عند الحاجة، لا إلغاء النظام بالكامل.'],
+ ['﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا﴾','الشرح ٥','يوم منخفض الأداء لا يلغي مسارًا كاملًا؛ عد إلى الحد الأدنى القابل للتنفيذ.'],
+ ['﴿وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ﴾','التوبة ١٠٥','قِس يومك بما أنجزته فعلًا، لا بما خططت له فقط.']
 ];
 const PROTOCOLS={
- 'تعبان':['جسمك يحتاج راحة ماشي استسلام','اشرب كاس ما، اغسل وجهك، وتمشى 3 دقائق بلا تلفون. من بعد ارجع.','مهمة الرجوع: 10 دقائق برك تراجع فيها ملخص درس واحد.'],
- 'محبط':['الإحباط يكذب عليك بالأرقام','افتح دفتر الانتصارات لتحت وشوف واش درت من نهار بديت. التقدم صغير بصح حقيقي.','مهمة الرجوع: صلّح خطأ واحد قديم من دفتر الأخطاء.'],
- 'خايف':['الخوف يروح بالتحضير ماشي بالتفكير','اكتب في ورقة: واش هو أسوأ حاجة تخوفك؟ ومن بعد اكتب أول خطوة صغيرة ضدها.','مهمة الرجوع: حل سؤال واحد من موضوع بكالوريا سابق، بلا وقت.'],
- 'ضايع':['كي تضيع، ارجع للخطة ماشي للمزاج','ما تقررش واش تقرا وانت ضايع. افتح مهام اليوم وابدأ بالأولى برك.','مهمة الرجوع: أول مهمة في قائمة اليوم، 15 دقيقة برك.']
+ 'تعبان':['إجهاد بدني أو ذهني','توقف 20 دقيقة بعيدًا عن الهاتف، اشرب الماء، ثم قيّم قدرتك بصدق. الراحة المخططة جزء من الأداء.','مهمة الاسترجاع: 25 دقيقة مراجعة مركزة لملخص واحد، ثم توقف.'],
+ 'محبط':['انخفاض الدافعية','راجع سجل تقدمك وأخطاءك بدل الحكم العام على نفسك. حدّد سببًا واحدًا قابلًا للإصلاح هذا الأسبوع.','مهمة الاسترجاع: صحّح خطأً واحدًا وأعد تمرينًا مشابهًا دون مساعدة.'],
+ 'خايف':['قلق الامتحان','حوّل القلق إلى قائمة مخاطر محددة: درس ناقص، منهجية ضعيفة، أو نقص تدريب بزمن. عالج بندًا واحدًا اليوم.','مهمة الاسترجاع: سؤال واحد من موضوع سابق بزمن محدد، ثم تحليل النتيجة.'],
+ 'ضايع':['تشتت الأولويات','لا تعيد بناء الخطة كاملة وأنت مشتت. ارجع إلى المستوى الحالي ومهام اليوم واختر بندًا واحدًا.','مهمة الاسترجاع: أول مهمة لمدة 25 دقيقة دون تبديل المادة.']
 };
 function dayKey(d){ return d.toISOString().slice(0,10); }
 function loadJSON(k,f){ try{ return JSON.parse(localStorage.getItem(k)) ?? f; }catch(e){ return f; } }
@@ -596,7 +694,7 @@ function renderMot(){
   document.getElementById('stShields').textContent=info.shields;
   const started=motDays.has(dayKey(now));
   const btn=document.getElementById('startBtn');
-  btn.textContent=started?'✅ بديت اليوم — السلسلة تكبر':'🌅 بديت اليوم';
+  btn.textContent=started?'✅ بديت اليوم — السلسلة تكبر':'بدء جلسة اليوم';
   btn.disabled=started; btn.style.opacity=started?.75:1;
   const self=localStorage.getItem('lt_self')||'';
   if(self){ document.getElementById('selfText').value=self; showSelf(self); }
@@ -623,8 +721,8 @@ function morningStart(){
     shieldDays.add(dayKey(y)); shield=true;
   }
   motDays.add(dayKey(today)); saveMot();
-  addWin('🌅 بديت النهار بجرعة الصباح');
-  if(shield) addWin('🛡️ درع السلسلة حماك نهار الغياب');
+  addWin('بدء جلسة دراسة موثقة');
+  if(shield) addWin('استُعمل يوم حماية للحفاظ على الاستمرارية');
   renderMot();
   sendToBot({action:'morning_start'},'تسجلت بداية نهارك هنا. في البوت اضغط «بديت» باش تتسجل عند الأستاذ ثاني.');
 }
@@ -639,7 +737,7 @@ function tired(el,mood){
     +'<p style="margin-top:6px"><i>ما طلبناش منك نهار كامل. طلبنا ترجع برك.</i></p>';
   if(self) box.querySelector('p i').textContent=self;
   box.classList.add('open');
-  addWin('🛡️ تعبت وما وقفتش — رجعت بمهمة صغيرة');
+  addWin('إجراء إعادة ضبط ومهمة استرجاع');
   sendToBot({action:'tired',mood:mood},'وصلت حالتك هنا. في البوت اضغط «أنا تعبان» باش توصل للأستاذ إذا تكررت.');
 }
 function showSelf(text){
@@ -654,7 +752,7 @@ function saveSelf(){
   if(!text){ if(tg) tg.showAlert('اكتب رسالتك أولًا.'); return; }
   localStorage.setItem('lt_self',text);
   showSelf(text);
-  addWin('💌 كتبت رسالة لنفسي');
+  addWin('توثيق رسالة الهدف الشخصي');
   sendToBot({action:'self_message',text:text},'تحفظت رسالتك هنا. ابعثها في البوت ثاني باش ترجع لك في لحظات الضعف.');
 }
 renderMot();
@@ -851,6 +949,44 @@ function openBadges(){
 }
 renderHonors();
 if(location.hash==='#honors') show('honors');
+
+
+/* ===== مواضيع البكالوريا والتمارين والاختبارات ولوحة الأستاذ ===== */
+const BAC_YEARS=Array.from({length:19},(_,i)=>2026-i);
+const BAC_SUBJECTS={
+ 'علوم تجريبية':['علوم الطبيعة والحياة','رياضيات','فيزياء','أدب عربي','إنجليزية','فرنسية','فلسفة','تاريخ وجغرافيا','شريعة'],
+ 'رياضيات':['رياضيات','فيزياء','علوم الطبيعة والحياة','أدب عربي','إنجليزية','فرنسية','فلسفة','تاريخ وجغرافيا','شريعة'],
+ 'تقني رياضي':['رياضيات','فيزياء','هندسة','أدب عربي','إنجليزية','فرنسية','فلسفة','تاريخ وجغرافيا','شريعة'],
+ 'تسيير واقتصاد':['رياضيات','تسيير محاسبي ومالي','اقتصاد ومناجمنت','قانون','أدب عربي','إنجليزية','فرنسية','فلسفة','تاريخ وجغرافيا','شريعة'],
+ 'آداب وفلسفة':['فلسفة','أدب عربي','تاريخ وجغرافيا','رياضيات','إنجليزية','فرنسية','شريعة'],
+ 'لغات أجنبية':['إنجليزية','فرنسية','لغة أجنبية ثالثة','أدب عربي','فلسفة','تاريخ وجغرافيا','شريعة']
+};
+function fillSelect(id,values){const el=document.getElementById(id);el.innerHTML='';
+ values.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;el.appendChild(o);});}
+function renderPaperYears(){fillSelect('paperYear',BAC_YEARS);renderPaperSubjects();}
+function renderPaperSubjects(){const stream=document.getElementById('paperStream').value;
+ fillSelect('paperSubject',BAC_SUBJECTS[stream]||[]);renderPaperResult();}
+function renderPaperResult(){const stream=document.getElementById('paperStream').value,
+ year=document.getElementById('paperYear').value,subject=document.getElementById('paperSubject').value;
+ document.getElementById('paperResult').innerHTML='<div class="result"><b>بكالوريا '+year+' — '+subject+'</b><br>الشعبة: '+stream+
+ '<br>الموضوع والتصحيح منظمان في الأرشيف حسب هذه المسارات الثلاثة.<br><b>طريقة العمل:</b> حل كامل بزمن الامتحان، تصحيح ذاتي، توثيق الأخطاء، ثم إعادة الأسئلة الخاطئة بعد أسبوع.<br><span>إذا لم يظهر ملف السنة بعد، اطلب رفعه من البوت وسيصل الطلب إلى الأستاذ.</span></div>';}
+function openPapersBot(){sendToBot({action:'papers'},'افتح المنصة من داخل البوت لتصفح أرشيف المواضيع وطلب الملف.');}
+const EXERCISE_TIERS=[
+ ['التأسيس','8–12 تمرينًا قصيرًا','أمثلة الدرس وتمارين تطبيقية منتقاة','تثبيت القوانين والخطوات الأولى','إنجاز 80% دون الرجوع إلى الحل'],
+ ['التطبيق','6–10 تمارين متوسطة','سلاسل أستاذ المادة وتمارين مختارة','ربط أكثر من فكرة وبناء منهجية الحل','حل كامل مع تعليل وتصحيح الأخطاء'],
+ ['مستوى البكالوريا','4–6 تمارين أو أجزاء مواضيع','مواضيع سابقة مصنفة حسب الوحدة','صياغة الامتحان وتوزيع النقاط والزمن','نتيجة مستقرة بزمن محدد'],
+ ['التفوق','3–5 تمارين مركبة','أسئلة مميزة وتمارين تركيبية منتقاة','الدقة والسرعة تحت الضغط','حل مستقل ثم مقارنة بالتصحيح النموذجي']];
+function renderExerciseLevels(){const subject=document.getElementById('exerciseSubject').value;
+ fillSelect('exerciseLevel',PROGRAMS[subject].levels.map((l,i)=>(i+1)+'. '+l.title));renderExercisePlan();}
+function renderExercisePlan(){const subject=document.getElementById('exerciseSubject').value;
+ const idx=document.getElementById('exerciseLevel').selectedIndex;const level=PROGRAMS[subject].levels[idx];
+ document.getElementById('exercisePlan').innerHTML='<div class="panel"><h3>'+PROGRAMS[subject].icon+' '+subject+' — المستوى '+(idx+1)+'</h3><p><b>'+level.title+'</b></p><p>محور السلسلة: '+level.exercises+'</p>'+
+ EXERCISE_TIERS.map((t,i)=>'<div class="tier"><b>'+(i+1)+'. '+t[0]+'</b> — '+t[1]+'<br>المصدر: '+t[2]+'<br>الهدف: '+t[3]+'<br>معيار الانتقال: '+t[4]+'</div>').join('')+'</div>';}
+function openExamBot(){sendToBot({action:'exam_room'},'افتح المنصة من داخل البوت لعرض جلسات الاختبار وتسجيل الحضور.');}
+function openTeacherBot(){sendToBot({action:'admin_dashboard'},'لوحة الأستاذ الحية متاحة للأستاذ فقط داخل البوت.');}
+fillSelect('paperStream',Object.keys(BAC_SUBJECTS));renderPaperYears();
+fillSelect('exerciseSubject',Object.keys(PROGRAMS));renderExerciseLevels();
+['tips','papers','exercises','exam','teacher'].forEach(id=>{if(location.hash==='#'+id)show(id);});
 
 /* ===== رفيق ===== */
 function askRafiq(){
