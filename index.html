@@ -159,6 +159,8 @@ textarea{width:100%;border:1.5px solid var(--gold);border-radius:14px;padding:13
 .subject-head .prog{color:var(--gold);font-size:13px;font-weight:500}
 .levels-map{display:none;padding:2px 2px 12px}
 .levels-map.open{display:block;animation:fade .35s ease}
+.subject-detail{margin:14px 0;padding:4px 2px}
+.subject-detail[hidden]{display:none}
 .level{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:16px;
   padding:15px 16px;margin:0 18px 10px 0;box-shadow:var(--shadow-sm)}
 .level::before{content:"";position:absolute;right:-19px;top:-11px;bottom:50%;width:3px;
@@ -258,8 +260,6 @@ select,input[type=text],input[type=url]{width:100%;border:1.5px solid var(--gold
       <button class="quick primary" onclick="show('tips')"><b>🧭 نصائح الاستخدام</b><span>ابدأ من هنا: كيف تستعمل الخطة والتمارين والتقرير بفعالية.</span></button>
       <button class="quick" onclick="show('papers')"><b>🗂️ مواضيع البكالوريا</b><span>شعبة ← سنة ← مادة، مع منهجية الحل والتصحيح.</span></button>
       <button class="quick" onclick="show('exercises')"><b>✏️ مصادر التمارين</b><span>سلاسل متدرجة حسب المادة والمستوى ومعايير جودة واضحة.</span></button>
-      <button class="quick" onclick="show('physics')"><b>⚛️ الفيزياء درس بدرس</b><span>كل درس حسب نوع التمارين، وكل نوع: الأول ← الثاني ← التقدم (المواضيع).</span></button>
-      <button class="quick" onclick="show('math')"><b>➗ الرياضيات درس بدرس</b><span>الدوال، المتتاليات، الاحتمالات، المركبة، الفضاء — بمستويات كل وحدة.</span></button>
       <button class="quick" onclick="show('exam')"><b>🎥 غرفة الاختبارات</b><span>اختبارات مباشرة بمكالمة، تسجيل حضور وقواعد جلسة.</span></button>
       <button class="quick" onclick="show('teacher')"><b>🛡️ لوحة الأستاذ</b><span>حالة كل طالب وتقدمه وآخر نشاطه وتنبيهات المتابعة.</span></button>
       <button class="quick" onclick="show('motivation')"><b>◆ الأداء والاستمرارية</b><span>نظام ناضج لقياس التقدم ومعالجة التراجع مبكرًا.</span></button>
@@ -289,6 +289,28 @@ select,input[type=text],input[type=url]{width:100%;border:1.5px solid var(--gold
     <h2>المواد والمستويات<span class="rule"></span></h2>
     <p class="lead">كل مادة بالبرنامج الرسمي تاعها مقسم مستويات، وكل مستوى بالدروس والتمارين والخطة تاعو. اجتز المستوى الأول باش يتفتح الثاني، وهكذا حتى تكمل المادة.</p>
     <div id="levelsTree"></div>
+
+  <div id="physics" class="subject-detail" hidden>
+    <h2>الفيزياء درس بدرس<span class="rule"></span></h2>
+    <p class="lead">الوحدات 1–6، وكل درس مقسم حسب نوع التمارين (مثال: تمارين المعايرة وحدها، تمارين الضغط والحجم وحدها، تمارين الناقلية وحدها)، وكل نوع بمستوياته: المستوى الأول ← المستوى الثاني ← مستوى التقدم اللي هو المواضيع وأسئلة البكالوريا. 🔒 ما تفوتش لمستوى حتى تكمل اللي قبلو، والحل يظهر بعد المحاولة برك.</p>
+    <label class="field-label" for="physicsUnit">الوحدة</label><select id="physicsUnit" onchange="renderSubjectLessons('physics')"><option>الوحدة 1: المتابعة الزمنية للتحول الكيميائي</option><option>الوحدة 2: تطور جملة ميكانيكية</option><option>الوحدة 3: الظواهر الكهربائية</option><option>الوحدة 4: التوازن الكيميائي والأحماض والأسس</option><option>الوحدة 5: التحولات النووية</option><option>الوحدة 6: مراقبة تطور جملة كيميائية — الأسترة</option></select>
+    <label class="field-label" for="physicsLesson">الدرس</label><select id="physicsLesson" onchange="renderSubjectTypes('physics')"><option>التقدم وجدول التقدم</option><option>السرعة الحجمية وزمن نصف التفاعل</option><option>المتابعة بالضغط والناقلية والامتصاصية</option></select>
+    <label class="field-label" for="physicsType">نوع التمارين</label><select id="physicsType" onchange="resetSubjectStage('physics')"><option>تمارين جدول التقدم</option><option>تمارين التقدم الأعظمي والمتفاعل المحد</option><option>تمارين كمية المادة والتركيز</option></select>
+    <div id="physicsResult"></div>
+    <button class="btn gold-btn" onclick="openSubjectBot('physics')">⚛️ افتح دروس الفيزياء في البوت</button>
+      <button class="btn" onclick="closeSubjectDetail()">🗺️ رجوع للمواد</button>
+  </div>
+
+  <div id="math" class="subject-detail" hidden>
+    <h2>الرياضيات درس بدرس<span class="rule"></span></h2>
+    <p class="lead">ببرنامج المادة الرسمي: الدوال العددية والأسية واللوغاريتمية، المتتاليات، الاحتمالات، الأعداد المركبة، الهندسة في الفضاء. كل درس مقسم حسب نوع التمارين، وكل نوع وحدو بمستوياته: المستوى الأول ← المستوى الثاني ← مستوى التقدم اللي هو المواضيع وأسئلة البكالوريا. 🔒 ما تفوتش لمستوى حتى تكمل اللي قبلو.</p>
+    <label class="field-label" for="mathUnit">الوحدة</label><select id="mathUnit" onchange="renderSubjectLessons('math')"></select>
+    <label class="field-label" for="mathLesson">الدرس</label><select id="mathLesson" onchange="renderSubjectTypes('math')"></select>
+    <label class="field-label" for="mathType">نوع التمارين</label><select id="mathType" onchange="resetSubjectStage('math')"></select>
+    <div id="mathResult"></div>
+    <button class="btn gold-btn" onclick="openSubjectBot('math')">➗ افتح دروس الرياضيات في البوت</button>
+      <button class="btn" onclick="closeSubjectDetail()">🗺️ رجوع للمواد</button>
+  </div>
     <button class="btn" onclick="show('library')">📚 المكتبة الدراسية والملفات</button>
   </section>
 
@@ -439,26 +461,8 @@ select,input[type=text],input[type=url]{width:100%;border:1.5px solid var(--gold
   </section>
 
 
-  <section id="physics">
-    <h2>الفيزياء درس بدرس<span class="rule"></span></h2>
-    <p class="lead">الوحدات 1–6، وكل درس مقسم حسب نوع التمارين (مثال: تمارين المعايرة وحدها، تمارين الضغط والحجم وحدها، تمارين الناقلية وحدها)، وكل نوع بمستوياته: المستوى الأول ← المستوى الثاني ← مستوى التقدم اللي هو المواضيع وأسئلة البكالوريا. 🔒 ما تفوتش لمستوى حتى تكمل اللي قبلو، والحل يظهر بعد المحاولة برك.</p>
-    <label class="field-label" for="physicsUnit">الوحدة</label><select id="physicsUnit" onchange="renderSubjectLessons('physics')"><option>الوحدة 1: المتابعة الزمنية للتحول الكيميائي</option><option>الوحدة 2: تطور جملة ميكانيكية</option><option>الوحدة 3: الظواهر الكهربائية</option><option>الوحدة 4: التوازن الكيميائي والأحماض والأسس</option><option>الوحدة 5: التحولات النووية</option><option>الوحدة 6: مراقبة تطور جملة كيميائية — الأسترة</option></select>
-    <label class="field-label" for="physicsLesson">الدرس</label><select id="physicsLesson" onchange="renderSubjectTypes('physics')"><option>التقدم وجدول التقدم</option><option>السرعة الحجمية وزمن نصف التفاعل</option><option>المتابعة بالضغط والناقلية والامتصاصية</option></select>
-    <label class="field-label" for="physicsType">نوع التمارين</label><select id="physicsType" onchange="resetSubjectStage('physics')"><option>تمارين جدول التقدم</option><option>تمارين التقدم الأعظمي والمتفاعل المحد</option><option>تمارين كمية المادة والتركيز</option></select>
-    <div id="physicsResult"></div>
-    <button class="btn gold-btn" onclick="openSubjectBot('physics')">⚛️ افتح دروس الفيزياء في البوت</button>
-  </section>
 
 
-  <section id="math">
-    <h2>الرياضيات درس بدرس<span class="rule"></span></h2>
-    <p class="lead">ببرنامج المادة الرسمي: الدوال العددية والأسية واللوغاريتمية، المتتاليات، الاحتمالات، الأعداد المركبة، الهندسة في الفضاء. كل درس مقسم حسب نوع التمارين، وكل نوع وحدو بمستوياته: المستوى الأول ← المستوى الثاني ← مستوى التقدم اللي هو المواضيع وأسئلة البكالوريا. 🔒 ما تفوتش لمستوى حتى تكمل اللي قبلو.</p>
-    <label class="field-label" for="mathUnit">الوحدة</label><select id="mathUnit" onchange="renderSubjectLessons('math')"></select>
-    <label class="field-label" for="mathLesson">الدرس</label><select id="mathLesson" onchange="renderSubjectTypes('math')"></select>
-    <label class="field-label" for="mathType">نوع التمارين</label><select id="mathType" onchange="resetSubjectStage('math')"></select>
-    <div id="mathResult"></div>
-    <button class="btn gold-btn" onclick="openSubjectBot('math')">➗ افتح دروس الرياضيات في البوت</button>
-  </section>
 
   <section id="exam">
     <h2>غرفة الاجتماعات والاختبارات<span class="rule"></span></h2>
@@ -577,12 +581,17 @@ if (tg) { tg.ready(); tg.expand();
 function haptic(){ try{ tg && tg.HapticFeedback.impactOccurred('light'); }catch(e){} }
 function show(id){
   haptic();
-  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('active', s.id===id));
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active', b.dataset.t===id));
+  const detail=(id==='physics'||id==='math')?id:null;
+  const target=detail?'levels':id;
+  document.querySelectorAll('main > section').forEach(s=>s.classList.toggle('active', s.id===target));
+  document.querySelectorAll('.subject-detail').forEach(d=>{d.hidden=(d.id!==detail);});
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active', b.dataset.t===target));
+  if(detail){const el=document.getElementById(detail); if(el) setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60);}
   if (id==='favorites') renderFavorites();
   if (id==='honors') renderHonors();
   window.scrollTo({top:0,behavior:'smooth'});
 }
+function closeSubjectDetail(){show('levels');}
 function sendToBot(payload, fallback){
   if (tg && tg.initData) { tg.sendData(JSON.stringify(payload)); }
   else alert(fallback);
@@ -842,6 +851,13 @@ function renderLevels(){
       }
       map.appendChild(card);
     });
+    if(subject==='فيزياء'||subject==='رياضيات'){
+      const kind=subject==='فيزياء'?'physics':'math';
+      const detailBtn=document.createElement('button'); detailBtn.className='btn gold-btn';
+      detailBtn.textContent=(kind==='physics'?'⚛️':'➗')+' '+subject+' درس بدرس — نوع التمارين والمستويات';
+      detailBtn.onclick=()=>show(kind);
+      map.prepend(detailBtn);
+    }
     head.onclick=()=>{ haptic(); map.classList.toggle('open'); };
     tree.appendChild(head); tree.appendChild(map);
   });
