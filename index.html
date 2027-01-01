@@ -104,24 +104,6 @@ h2 .rule{display:block;width:56px;height:3px;border-radius:2px;margin-top:6px;
 
 
 
-/* ===== الفيزياء درس بدرس ===== */
-const PHYSICS_UNITS=[{"unit": "الوحدة 1: المتابعة الزمنية للتحول الكيميائي", "theory": "ملخص المتابعة الزمنية لتحول كيميائي في وسط مائي + الجزء النظري الشامل", "applied": "جزء التمارين + جزء الحلول + باقة الامتياز", "elite": "ملفات النخبة للتعمق + الأسئلة الشائعة وحلولها", "lessons": ["التقدم وجدول التقدم", "السرعة الحجمية وزمن نصف التفاعل", "المتابعة بالضغط والناقلية والامتصاصية"]}, {"unit": "الوحدة 2: تطور جملة ميكانيكية", "theory": "ملخص الوحدة 2 ميكانيك كاملا + مجلة التفوق لزيد للفيزياء", "applied": "تمارين البكالوريا مقسمة ميكانيك + سلسلة بالتصحيح النموذجي", "elite": "حدود ميكانيك نيوتن + تمارين مركبة قذيفة وأقمار", "lessons": ["قوانين نيوتن والسقوط الشاقولي والسقوط الحر", "القذيفة والمستوي المائل", "الأقمار الاصطناعية والكواكب"]}, {"unit": "الوحدة 3: الظواهر الكهربائية", "theory": "ملخص دراسة الظواهر الكهربائية", "applied": "سلسلة 36 بالحل + تمارين عقبة بن نافع بالحل + تجميعة شحن وتفريغ مكثفة", "elite": "تمارين منحنيات مركبة RC/RL/RLC", "lessons": ["ثنائي القطب RC والمكثفة", "ثنائي القطب RL", "الاهتزازات الكهربائية RLC"]}, {"unit": "الوحدة 4: التوازن الكيميائي والأحماض والأسس", "theory": "ملخص التوازن الكيميائي + الميزان في الأحماض والأسس", "applied": "تمارين وحلول التوازن + 8 تمارين ومسألة بالحل المفصل + باقة الامتياز", "elite": "الأسئلة الشائعة وأجوبتها + تجميعة بكالوريا تجريبية", "lessons": ["حالة التوازن وكسر التفاعل", "الأحماض والأسس وpH", "المعايرة"]}, {"unit": "الوحدة 5: التحولات النووية", "theory": "ملخص التحولات النووية + الميزان في التحولات النووية", "applied": "تمارين وحلول التحولات النووية + سلسلة النشاط الإشعاعي", "elite": "الأسئلة الشائعة + تمارين انشطار واندماج مركبة", "lessons": ["النشاط الإشعاعي", "التناقص الإشعاعي ونصف العمر", "الانشطار والاندماج والطاقة"]}, {"unit": "الوحدة 6: مراقبة تطور جملة كيميائية — الأسترة", "theory": "ملخص الأسترة + مراقبة تطور جملة كيميائية", "applied": "تمارين وحلول الأسترة + سلسلة تمارين الأسترة", "elite": "الأسئلة الشائعة + تجميعة بكالوريا تجريبية + التصبن", "lessons": ["الأسترة: التعريف والمعادلة والخصائص", "مراقبة تطور جملة كيميائية", "التصبن ومواضيع شاملة بالوقت"]}];
-const PHYSICS_PASS="حليت أسئلة البكالوريا تاع الدرس وحدك بلا ما تشوف الحل، صححت أخطاءك وسجلتها في دفتر الأخطاء، وعاودت سؤال خاطئ بعد 48 ساعة ونجحت فيه. وقتها برك يتفتح الدرس اللي بعدو.";
-let physicsSolutionShown=false;
-function renderPhysicsLessons(){const i=document.getElementById('physicsUnit').selectedIndex;
- fillSelect('physicsLesson',PHYSICS_UNITS[i].lessons);physicsSolutionShown=false;renderPhysicsLesson();}
-function renderPhysicsLesson(){const i=document.getElementById('physicsUnit').selectedIndex;
- const j=document.getElementById('physicsLesson').selectedIndex;const u=PHYSICS_UNITS[i];
- document.getElementById('physicsResult').innerHTML='<div class="panel"><h3>⚛️ '+u.unit+'</h3>'+
- '<p><b>📘 نظري:</b> '+u.theory+'</p><p><b>✏️ تطبيقي:</b> '+u.applied+'</p><p><b>🏆 نخبة:</b> '+u.elite+'</p>'+
- '<div class="tier"><b>الدرس:</b> '+u.lessons[j]+'<br>اقرا الدرس من الجزء النظري وافهم العلاقات والوحدات قبل أي تمرين.</div>'+
- '<div class="tier"><b>أسئلة البكالوريا على هذا الدرس:</b> منظمة بالسنوات 2008 ← 2026، كل سنة بسؤالها من الموضوع الرسمي. حلهم كتمارين بزمن محدد وبلا ما تشوف الحل.</div>'+
- (physicsSolutionShown?'<div class="tier"><b>الحل:</b> قارن حلك بالتصحيح النموذجي، حدد وين ضاعت النقاط، وسجل الخطأ في دفتر الأخطاء. إذا ملف سنة معينة مازال ما ترفعش، اطلبو من الأستاذ في البوت.</div>'
-  :'<button class="btn" onclick="physicsSolutionShown=true;renderPhysicsLesson()">✅ حاولت وحدي، أظهر الحل</button>')+
- '<div class="tier"><b>معيار الانتقال:</b> '+PHYSICS_PASS+'</div></div>';}
-function openPhysicsBot(){sendToBot({action:'physics'},'افتح المنصة من داخل البوت باش تتصفح دروس الفيزياء وتطلب الملفات.');}
-fillSelect('physicsUnit',PHYSICS_UNITS.map(u=>u.unit));renderPhysicsLessons();
-if(location.hash==='#physics')show('physics');
 
 /* ===== رفيق ===== */
 .chat{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
@@ -459,8 +441,8 @@ select,input[type=text],input[type=url]{width:100%;border:1.5px solid var(--gold
   <section id="physics">
     <h2>الفيزياء درس بدرس<span class="rule"></span></h2>
     <p class="lead">الوحدات 1–6 منظمة نظري / تطبيقي / نخبة. كل درس تقراه تلقى أسئلة البكالوريا اللي جات عليه بالسنوات، تحلهم كتمارين، والحل يظهر بعد المحاولة برك.</p>
-    <label class="field-label" for="physicsUnit">الوحدة</label><select id="physicsUnit" onchange="renderPhysicsLessons()"></select>
-    <label class="field-label" for="physicsLesson">الدرس</label><select id="physicsLesson" onchange="renderPhysicsLesson()"></select>
+    <label class="field-label" for="physicsUnit">الوحدة</label><select id="physicsUnit" onchange="renderPhysicsLessons()"><option>الوحدة 1: المتابعة الزمنية للتحول الكيميائي</option><option>الوحدة 2: تطور جملة ميكانيكية</option><option>الوحدة 3: الظواهر الكهربائية</option><option>الوحدة 4: التوازن الكيميائي والأحماض والأسس</option><option>الوحدة 5: التحولات النووية</option><option>الوحدة 6: مراقبة تطور جملة كيميائية — الأسترة</option></select>
+    <label class="field-label" for="physicsLesson">الدرس</label><select id="physicsLesson" onchange="renderPhysicsLesson()"><option>التقدم وجدول التقدم</option><option>السرعة الحجمية وزمن نصف التفاعل</option><option>المتابعة بالضغط والناقلية والامتصاصية</option></select>
     <div id="physicsResult"></div>
     <button class="btn gold-btn" onclick="openPhysicsBot()">⚛️ افتح دروس الفيزياء في البوت</button>
   </section>
@@ -1017,6 +999,26 @@ function openExamBot(){sendToBot({action:'exam_room'},'افتح المنصة م�
 function openTeacherBot(){sendToBot({action:'admin_dashboard'},'لوحة الأستاذ الحية متاحة للأستاذ فقط داخل البوت.');}
 fillSelect('paperStream',Object.keys(BAC_SUBJECTS));renderPaperYears();
 fillSelect('exerciseSubject',Object.keys(PROGRAMS));renderExerciseLevels();
+
+/* ===== الفيزياء درس بدرس ===== */
+const PHYSICS_UNITS=[{"unit": "الوحدة 1: المتابعة الزمنية للتحول الكيميائي", "theory": "ملخص المتابعة الزمنية لتحول كيميائي في وسط مائي + الجزء النظري الشامل", "applied": "جزء التمارين + جزء الحلول + باقة الامتياز", "elite": "ملفات النخبة للتعمق + الأسئلة الشائعة وحلولها", "lessons": ["التقدم وجدول التقدم", "السرعة الحجمية وزمن نصف التفاعل", "المتابعة بالضغط والناقلية والامتصاصية"]}, {"unit": "الوحدة 2: تطور جملة ميكانيكية", "theory": "ملخص الوحدة 2 ميكانيك كاملا + مجلة التفوق لزيد للفيزياء", "applied": "تمارين البكالوريا مقسمة ميكانيك + سلسلة بالتصحيح النموذجي", "elite": "حدود ميكانيك نيوتن + تمارين مركبة قذيفة وأقمار", "lessons": ["قوانين نيوتن والسقوط الشاقولي والسقوط الحر", "القذيفة والمستوي المائل", "الأقمار الاصطناعية والكواكب"]}, {"unit": "الوحدة 3: الظواهر الكهربائية", "theory": "ملخص دراسة الظواهر الكهربائية", "applied": "سلسلة 36 بالحل + تمارين عقبة بن نافع بالحل + تجميعة شحن وتفريغ مكثفة", "elite": "تمارين منحنيات مركبة RC/RL/RLC", "lessons": ["ثنائي القطب RC والمكثفة", "ثنائي القطب RL", "الاهتزازات الكهربائية RLC"]}, {"unit": "الوحدة 4: التوازن الكيميائي والأحماض والأسس", "theory": "ملخص التوازن الكيميائي + الميزان في الأحماض والأسس", "applied": "تمارين وحلول التوازن + 8 تمارين ومسألة بالحل المفصل + باقة الامتياز", "elite": "الأسئلة الشائعة وأجوبتها + تجميعة بكالوريا تجريبية", "lessons": ["حالة التوازن وكسر التفاعل", "الأحماض والأسس وpH", "المعايرة"]}, {"unit": "الوحدة 5: التحولات النووية", "theory": "ملخص التحولات النووية + الميزان في التحولات النووية", "applied": "تمارين وحلول التحولات النووية + سلسلة النشاط الإشعاعي", "elite": "الأسئلة الشائعة + تمارين انشطار واندماج مركبة", "lessons": ["النشاط الإشعاعي", "التناقص الإشعاعي ونصف العمر", "الانشطار والاندماج والطاقة"]}, {"unit": "الوحدة 6: مراقبة تطور جملة كيميائية — الأسترة", "theory": "ملخص الأسترة + مراقبة تطور جملة كيميائية", "applied": "تمارين وحلول الأسترة + سلسلة تمارين الأسترة", "elite": "الأسئلة الشائعة + تجميعة بكالوريا تجريبية + التصبن", "lessons": ["الأسترة: التعريف والمعادلة والخصائص", "مراقبة تطور جملة كيميائية", "التصبن ومواضيع شاملة بالوقت"]}];
+const PHYSICS_PASS="حليت أسئلة البكالوريا تاع الدرس وحدك بلا ما تشوف الحل، صححت أخطاءك وسجلتها في دفتر الأخطاء، وعاودت سؤال خاطئ بعد 48 ساعة ونجحت فيه. وقتها برك يتفتح الدرس اللي بعدو.";
+let physicsSolutionShown=false;
+function renderPhysicsLessons(){const i=Math.max(0,document.getElementById('physicsUnit').selectedIndex);
+ fillSelect('physicsLesson',PHYSICS_UNITS[i].lessons);physicsSolutionShown=false;renderPhysicsLesson();}
+function renderPhysicsLesson(){const i=Math.max(0,document.getElementById('physicsUnit').selectedIndex);
+ const j=Math.max(0,document.getElementById('physicsLesson').selectedIndex);const u=PHYSICS_UNITS[i];
+ document.getElementById('physicsResult').innerHTML='<div class="panel"><h3>⚛️ '+u.unit+'</h3>'+
+ '<p><b>📘 نظري:</b> '+u.theory+'</p><p><b>✏️ تطبيقي:</b> '+u.applied+'</p><p><b>🏆 نخبة:</b> '+u.elite+'</p>'+
+ '<div class="tier"><b>الدرس:</b> '+u.lessons[j]+'<br>اقرا الدرس من الجزء النظري وافهم العلاقات والوحدات قبل أي تمرين.</div>'+
+ '<div class="tier"><b>أسئلة البكالوريا على هذا الدرس:</b> منظمة بالسنوات 2008 ← 2026، كل سنة بسؤالها من الموضوع الرسمي. حلهم كتمارين بزمن محدد وبلا ما تشوف الحل.</div>'+
+ (physicsSolutionShown?'<div class="tier"><b>الحل:</b> قارن حلك بالتصحيح النموذجي، حدد وين ضاعت النقاط، وسجل الخطأ في دفتر الأخطاء. إذا ملف سنة معينة مازال ما ترفعش، اطلبو من الأستاذ في البوت.</div>'
+  :'<button class="btn" onclick="physicsSolutionShown=true;renderPhysicsLesson()">✅ حاولت وحدي، أظهر الحل</button>')+
+ '<div class="tier"><b>معيار الانتقال:</b> '+PHYSICS_PASS+'</div></div>';}
+function openPhysicsBot(){sendToBot({action:'physics'},'افتح المنصة من داخل البوت باش تتصفح دروس الفيزياء وتطلب الملفات.');}
+fillSelect('physicsUnit',PHYSICS_UNITS.map(u=>u.unit));renderPhysicsLessons();
+if(location.hash==='#physics')show('physics');
+
 ['tips','papers','exercises','exam','teacher'].forEach(id=>{if(location.hash==='#'+id)show(id);});
 
 /* ===== رفيق ===== */
